@@ -18,3 +18,19 @@ Pipeline Engine Tests
    :members:
    :undoc-members:
    :show-inheritance:
+
+Review Player & Sequence Dailies Tests
+--------------------------------------
+
+.. automodule:: test_review_player
+   :members:
+   :undoc-members:
+   :show-inheritance:
+
+Token Naming & Preset Tests
+---------------------------
+
+.. automodule:: test_naming
+   :members:
+   :undoc-members:
+   :show-inheritance:

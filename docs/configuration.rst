@@ -21,6 +21,11 @@ Folder values are project-relative locations in the dialog's normal workflow. Th
 
 The project-configuration UI and shared project-action API are still being completed. Treat the settings described here as the current model and dialog contract, not a guarantee that every create, edit, or activation path is fully implemented in every installation.
 
+.. image:: _static/images/global_settings.png
+   :alt: Global Settings window showing Review Player and Naming & Identity options
+   :align: center
+
+
 Production folder and file layout
 ---------------------------------
 
@@ -53,3 +58,21 @@ Maya User Preferences
 The Maya **Settings** dialog exposes date and time display formats, default WIP and Master names, a default scene format, and production-tracker settings. The tracker credentials are local user preferences, not project-shared configuration. The current tracker selector offers ``none`` and ShotGrid; connection and publishing features depend on the tracker integration being configured and available.
 
 For general installation and project setup steps, see :doc:`installation_and_setup/index`. For the relationship between shared code and host integrations, see :doc:`architecture`.
+
+Review Player Settings (Open RV / RV)
+-------------------------------------
+
+openPypeline Studio supports **Open RV** (the open-source Academy Software Foundation build) as well as commercial **Autodesk RV** without requiring a Flow Production Tracking (ShotGrid) license.
+
+To configure your review player:
+
+1. Open **Settings > Preferences...** in the openPypeline Studio menu bar.
+2. Under **Review Player (Open RV / RV)**:
+   * Click **Auto-Detect** to search your ``PATH`` and standard application folders (such as ``/Applications/OpenRV.app`` or ``/Applications/RV.app`` on macOS) automatically.
+   * Or click **Browse...** to select the ``OpenRV`` / ``rv`` executable (or macOS ``.app`` bundle) manually.
+   * *(Optional)* Enable **Reuse active RV session (rvpush)** to merge newly opened playblasts into an already-running RV window instead of launching a new instance each time.
+3. Click **Save**.
+
+.. note::
+
+   Leave **Player Executable** blank to open playblasts with your operating system's default media player (QuickTime / Preview on macOS, Media Player on Windows, or ``xdg-open`` on Linux).

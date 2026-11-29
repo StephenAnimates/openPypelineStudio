@@ -20,6 +20,14 @@ openpypeline.core.addons.ops\_migrate\_legacy\_notes module
    :show-inheritance:
    :undoc-members:
 
+openpypeline.core.addons.ops\_review\_sequence module
+-----------------------------------------------------
+
+.. automodule:: openpypeline.core.addons.ops_review_sequence
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 Module contents
 ---------------
 

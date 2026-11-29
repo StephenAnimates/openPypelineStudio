@@ -14,7 +14,9 @@ import json
 from functools import wraps
 import logging
 from openpypeline.core.util import prefs
+from openpypeline.core.util import naming
 from openpypeline.core.models import ItemContext, Tab, Level
+
 
 logger = logging.getLogger("openPypeline.info")
 
@@ -114,8 +116,7 @@ PLAYBLAST_IMAGE_EXTS: tuple[str, ...] = (
 def get_playblast_file(context: ItemContext) -> str:
     """Return the newest existing playblast movie or image sequence for an item.
 
-    Scans the item's root folder (and ``playblast/`` subdirectory) for single-file movies (``.mp4``, ``.mov``, ``.webm``, ``.avi``, ``.mkv``) and
-    numbered image sequences (``playblast.####.<ext>`` or ``playblast_####.<ext>``), returning the most recently modified match. Image sequences are formatted as RV-compatible ``#`` frame masks (for example, ``.../playblast.####.png``).
+    Scans the item's root folder (and ``playblast/`` subdirectory) for single-file movies (``.mp4``, ``.mov``, ``.webm``, ``.avi``, ``.mkv``) and numbered image sequences (``<stem>.####.<ext>`` or ``<stem>_####.<ext>``) matching the active project naming convention or legacy ``*_playblast`` filenames, returning the most recently modified match. Image sequences are formatted as RV-compatible ``#`` frame masks (for example, ``.../MP2601_sq01_shot01_ANIM_v01_ABA.####.exr``).
 
     :param context: Target :class:`~openpypeline.core.models.ItemContext`.
     :returns: Normalized path or ``#`` sequence mask, or an empty string if no playblast exists on disk.
@@ -126,29 +127,38 @@ def get_playblast_file(context: ItemContext) -> str:
 
     candidates: list[tuple[float, str]] = []
 
-    for ext in PLAYBLAST_MOVIE_EXTS:
-        movie_path = os.path.join(folder, f"playblast.{ext}").replace("\\", "/")
-        if os.path.isfile(movie_path):
-            candidates.append((os.path.getmtime(movie_path), movie_path))
+    # 1. Check single-file movie playblasts in the item folder
+    for entry in os.listdir(folder):
+        full_path = os.path.join(folder, entry).replace("\\", "/")
+        if not os.path.isfile(full_path) or entry.startswith("."):
+            continue
+        ext = os.path.splitext(entry)[1].lstrip(".").lower()
+        if ext in PLAYBLAST_MOVIE_EXTS:
+            candidates.append((os.path.getmtime(full_path), full_path))
 
+    # 2. Check numbered image sequences in item folder or playblast/ subfolder
     search_dirs = [folder]
     pb_subdir = os.path.join(folder, "playblast")
     if os.path.isdir(pb_subdir):
         search_dirs.append(pb_subdir)
 
-    seq_pattern = re.compile(r"^(playblast[._])(\d+)\.([a-zA-Z0-9]+)$", re.IGNORECASE)
+    seq_pattern = re.compile(r"^(.+?)([._])(\d+)\.([a-zA-Z0-9]+)$")
     for search_dir in search_dirs:
         grouped: dict[tuple[str, int, str], list[str]] = {}
         for entry in os.listdir(search_dir):
+            if entry.startswith("."):
+                continue
             match = seq_pattern.match(entry)
             if not match:
                 continue
-            prefix, digits, ext = match.groups()
+            stem, sep, digits, ext = match.groups()
             if ext.lower() not in PLAYBLAST_IMAGE_EXTS:
                 continue
             full_path = os.path.join(search_dir, entry).replace("\\", "/")
             if os.path.isfile(full_path):
-                grouped.setdefault((prefix, len(digits), ext), []).append(full_path)
+                grouped.setdefault((f"{stem}{sep}", len(digits), ext), []).append(
+                    full_path
+                )
 
         for (prefix, pad, ext), frames in grouped.items():
             frames.sort()
@@ -177,27 +187,38 @@ def has_playblast(context: ItemContext) -> bool:
 
 @_ensure_context
 def get_wips(context, archive=0):
-    """Returns the WIP files for a given item, from newest to oldest."""
+    """Return the WIP files for a given item, sorted newest to oldest."""
     folder = get_file_name(context, "workshopFolder", 0, archive)
-    w_name = prefs.get_pref("ops_wip", "workshop")
     w_ext = prefs.get_pref("ops_wipFormat", "ma")
-    
+
     if os.path.isdir(folder):
-        files = sorted(glob.glob(os.path.join(folder, f"*{w_name}_*.{w_ext}").replace("\\", "/")), reverse=True)
-        return [f.replace("\\", "/") for f in files]
+        files = [
+            f.replace("\\", "/")
+            for f in glob.glob(os.path.join(folder, f"*.{w_ext}").replace("\\", "/"))
+            if not os.path.basename(f).startswith(".")
+        ]
+        files.sort(key=lambda path: (get_version_from_file(path), path), reverse=True)
+        return files
     return []
 
 
-@_ensure_context
-def get_versions(context, archive=0):
-    """Returns all of the version files for a given item, from newest to oldest."""
-    folder = get_file_name(context, "versionFolder", 0, archive)
-    m_ext = prefs.get_pref("ops_masterFormat", "ma")
-    
-    if os.path.isdir(folder):
-        files = sorted(glob.glob(os.path.join(folder, f"*version_*.{m_ext}").replace("\\", "/")), reverse=True)
-        return [f.replace("\\", "/") for f in files]
-    return []
+def get_version_from_file(filepath: str) -> int:
+    """Extract the integer version number from a WIP or version filename.
+
+    Supports both classic trailing-digit names (``item_wip_0001.ma``) and
+    production token names (``MP2601_sq01_shot01_ANIM_v01_ABA.ma``).
+
+    :param filepath: Filename or full path to inspect.
+    :returns: Parsed integer version number, or ``0`` if none is found.
+    """
+    stem, _ = os.path.splitext(os.path.basename(filepath))
+    v_match = re.search(r"(?:^|_)v(\d+)(?:_[A-Za-z0-9]+)?$", stem)
+    if v_match:
+        return int(v_match.group(1))
+    num_match = re.search(r"_(\d+)$", stem)
+    if num_match:
+        return int(num_match.group(1))
+    return 0
 
 
 @_ensure_context
@@ -210,14 +231,6 @@ def get_num_wips(context, archive=0):
 def get_num_versions(context, archive=0):
     """Returns the number of versions an item has."""
     return len(get_versions(context, archive))
-
-
-def get_version_from_file(filepath):
-    """Extracts the integer version number suffix from a given filename."""
-    match = re.search(r'_(\d+)\.[a-zA-Z0-9]+$', filepath)
-    if match:
-        return int(match.group(1))
-    return 0
 
 
 @_ensure_context
@@ -268,7 +281,6 @@ def get_file_name(context, mode, offset=0, archive=0):
             file_name = os.path.join(file_name, context.level2, "").replace("\\", "/")
             if context.level3:
                 file_name = os.path.join(file_name, "components", context.level3, "").replace("\\", "/")
-
             if mode == "workshopFolder":
                 file_name = os.path.join(file_name, w_name, "").replace("\\", "/")
             elif mode == "versionFolder":
@@ -279,55 +291,47 @@ def get_file_name(context, mode, offset=0, archive=0):
                 file_name = os.path.join(file_name, "notes", "").replace("\\", "/")
             elif mode == "playblastFile":
                 existing = get_playblast_file(context)
-                file_name = (
-                    existing
-                    if existing
-                    else os.path.join(file_name, "playblast").replace("\\", "/")
-                )
-
+                if existing:
+                    file_name = existing
+                else:
+                    pb_version = (
+                        int(prefs.get_pref("ops_currOpenVersion", 0) or 0)
+                        or get_latest_wip_version(context)
+                        or 1
+                    )
+                    stem = naming.format_filename_stem(
+                        context, "playblast", version=pb_version
+                    )
+                    file_name = os.path.join(file_name, stem).replace("\\", "/")
             elif mode == "previewFile":
                 file_name = os.path.join(file_name, "preview.jpg").replace("\\", "/")
             elif mode == "notesFile":
                 file_name = os.path.join(file_name, "notes", "info.json").replace("\\", "/")
             elif mode == "workshop":
-                wip_dir = os.path.join(file_name, w_name)
-                if os.path.isdir(wip_dir):
-                    files = sorted(glob.glob(os.path.join(wip_dir, f"*{w_name}_*.{w_ext}").replace("\\", "/")))
-                    if files and len(files) > offset:
-                        file_name = files[-(1 + offset)].replace("\\", "/")
-                    else:
-                        file_name = ""
-                else: file_name = ""
+                wips = get_wips(context, archive)
+                file_name = wips[offset] if len(wips) > offset else ""
             elif mode == "nextWorkshop":
                 wip_dir = os.path.join(file_name, w_name).replace("\\", "/")
-                files = sorted(glob.glob(os.path.join(wip_dir, f"*{w_name}_*.{w_ext}").replace("\\", "/"))) if os.path.isdir(wip_dir) else []
-                latest_version = get_version_from_file(files[-1]) if files else 0
-                suffix = str(latest_version + 1).zfill(4)
-                prefix = f"{context.parent_name}_{context.item_name}" if context.level3 else context.item_name
-                file_name = os.path.join(wip_dir, f"{prefix}_{w_name}_{suffix}.{w_ext}").replace("\\", "/")
+                wips = get_wips(context, archive)
+                latest_version = get_version_from_file(wips[0]) if wips else 0
+                stem = naming.format_filename_stem(
+                    context, "workshop", version=latest_version + 1
+                )
+                file_name = os.path.join(wip_dir, f"{stem}.{w_ext}").replace("\\", "/")
             elif mode == "version":
-                v_dir = os.path.join(file_name, "version")
-                if os.path.isdir(v_dir):
-                    files = sorted(glob.glob(os.path.join(v_dir, f"*version_*.{m_ext}").replace("\\", "/")))
-                    if files and len(files) > offset:
-                        file_name = files[-(1 + offset)].replace("\\", "/")
-                    else:
-                        file_name = ""
-                else: file_name = ""
+                versions = get_versions(context, archive)
+                file_name = versions[offset] if len(versions) > offset else ""
             elif mode == "nextVersion":
                 v_dir = os.path.join(file_name, "version").replace("\\", "/")
-                files = sorted(glob.glob(os.path.join(v_dir, f"*version_*.{m_ext}").replace("\\", "/"))) if os.path.isdir(v_dir) else []
-                latest_version = get_version_from_file(files[-1]) if files else 0
-                suffix = str(latest_version + 1).zfill(4)
-                prefix = f"{context.parent_name}_{context.item_name}" if context.level3 else context.item_name
-                file_name = os.path.join(v_dir, f"{prefix}_version_{suffix}.{m_ext}").replace("\\", "/")
+                versions = get_versions(context, archive)
+                latest_version = get_version_from_file(versions[0]) if versions else 0
+                stem = naming.format_filename_stem(
+                    context, "version", version=latest_version + 1
+                )
+                file_name = os.path.join(v_dir, f"{stem}.{m_ext}").replace("\\", "/")
             elif mode == "master":
-                if context.level3:
-                    file_name = os.path.join(file_name, f"{context.parent_name}_{context.item_name}.{m_ext}").replace("\\", "/")
-                elif context.tab == Tab.ASSET:
-                    file_name = os.path.join(file_name, f"{context.item_name}_asset.{m_ext}").replace("\\", "/")
-                elif context.tab == Tab.SHOT:
-                    file_name = os.path.join(file_name, f"{context.item_name}_shot.{m_ext}").replace("\\", "/")
+                stem = naming.format_filename_stem(context, "master")
+                file_name = os.path.join(file_name, f"{stem}.{m_ext}").replace("\\", "/")
             elif mode == "historyFile":
                 if context.level3:
                     file_name = os.path.join(file_name, "notes", f"{context.parent_name}_{context.item_name}_ComponentNote.json").replace("\\", "/")

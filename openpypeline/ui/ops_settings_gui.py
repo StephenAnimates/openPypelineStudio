@@ -62,6 +62,11 @@ class OpsSettingsGUI(QtWidgets.QWidget):
     :vartype detect_review_player_btn: QtWidgets.QPushButton
     :ivar reuse_rv_session_chk: Checkbox toggling ``rvpush merge`` session reuse when launching RV.
     :vartype reuse_rv_session_chk: QtWidgets.QCheckBox
+    :ivar artist_initials_field: Line edit holding 2–4 uppercase artist initials for single-machine installs or shared-workstation overrides.
+    :vartype artist_initials_field: QtWidgets.QLineEdit
+    :ivar manage_presets_btn: Button opening the Naming Preset Builder dialog to create, edit, or delete presets in ``openpypeline_naming.json``.
+    :vartype manage_presets_btn: QtWidgets.QPushButton
+
 
     """
 
@@ -182,6 +187,68 @@ class OpsSettingsGUI(QtWidgets.QWidget):
             localization.get_string("lbl_authKey"), self.tracker_key_field
         )
         main_layout.addWidget(tracker_group)
+
+        # --- Review Player Section ---
+        review_group = QtWidgets.QGroupBox(
+            localization.get_string("grp_reviewPlayer", "Review Player (Open RV / RV)")
+        )
+        review_layout = QtWidgets.QFormLayout(review_group)
+        review_layout.setFieldGrowthPolicy(QtWidgets.QFormLayout.AllNonFixedFieldsGrow)
+
+        player_row = QtWidgets.QHBoxLayout()
+        self.review_player_field = QtWidgets.QLineEdit()
+        self.review_player_field.setPlaceholderText(
+            localization.get_string(
+                "ph_reviewPlayerPath", "Leave blank to use OS default player"
+            )
+        )
+        self.browse_review_player_btn = QtWidgets.QPushButton(
+            localization.get_string("btn_browse", "Browse...")
+        )
+        self.detect_review_player_btn = QtWidgets.QPushButton(
+            localization.get_string("btn_autoDetect", "Auto-Detect")
+        )
+        player_row.addWidget(self.review_player_field)
+        player_row.addWidget(self.browse_review_player_btn)
+        player_row.addWidget(self.detect_review_player_btn)
+
+        self.reuse_rv_session_chk = QtWidgets.QCheckBox(
+            localization.get_string(
+                "chk_reuseRvSession", "Reuse active RV session (rvpush)"
+            )
+        )
+
+        review_layout.addRow(
+            localization.get_string("lbl_reviewPlayerPath", "Player Executable:"),
+            player_row,
+        )
+        review_layout.addRow("", self.reuse_rv_session_chk)
+        main_layout.addWidget(review_group)
+
+        # --- Naming & Identity Section ---
+        naming_group = QtWidgets.QGroupBox(
+            localization.get_string("grp_namingIdentity", "Naming & Identity")
+        )
+        naming_layout = QtWidgets.QFormLayout(naming_group)
+        naming_layout.setFieldGrowthPolicy(QtWidgets.QFormLayout.AllNonFixedFieldsGrow)
+
+        initials_row = QtWidgets.QHBoxLayout()
+        self.artist_initials_field = QtWidgets.QLineEdit()
+        self.artist_initials_field.setMaxLength(4)
+        self.artist_initials_field.setPlaceholderText(
+            localization.get_string("ph_artistInitials", "e.g. ABA (auto-detected if blank)")
+        )
+        self.manage_presets_btn = QtWidgets.QPushButton(
+            localization.get_string("btn_manageNamingPresets", "Manage Naming Presets...")
+        )
+        initials_row.addWidget(self.artist_initials_field)
+        initials_row.addWidget(self.manage_presets_btn)
+
+        naming_layout.addRow(
+            localization.get_string("lbl_artistInitials", "Artist Initials:"),
+            initials_row,
+        )
+        main_layout.addWidget(naming_group)
 
         # --- Action Buttons ---
         btn_layout = QtWidgets.QHBoxLayout()

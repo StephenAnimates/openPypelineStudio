@@ -313,5 +313,17 @@
     "msg_noProjectsPrompt": "No registered projects were found.\n\nWould you like to create a new project or join an existing one?",
     "btn_newProject": "Create New Project",
     "btn_joinProject": "Join Existing Project",
-    "menu_studioAddons": "Studio Add-ons"
+    "menu_studioAddons": "Studio Add-ons",
+     "grp_namingIdentity": "Naming & Identity",
+    "lbl_artistInitials": "Artist Initials:",
+    "ph_artistInitials": "e.g. ABA (auto-detected if blank)",
+    "btn_manageNamingPresets": "Manage Naming Presets...",
+    "lbl_projectCode": "Project Code:",
+    "anno_projCode": "Optional short uppercase production code used in token filenames (e.g. MP2601).",
+    "lbl_namingPreset": "Naming Preset:",
+    "lbl_shotWipTemplate": "Shot WIP:",
+    "lbl_shotMasterTemplate": "Shot Master:",
+    "lbl_assetWipTemplate": "Asset WIP:",
+    "lbl_assetMasterTemplate": "Asset Master:",
+    "lbl_playblastTemplate": "Playblast:"
 }

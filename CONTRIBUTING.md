@@ -28,6 +28,12 @@ To regenerate the Sphinx API pages and build the HTML documentation locally with
 rm -f docs/openpypeline*.rst && sphinx-apidoc -f -o docs/ openpypeline/ && sphinx-build -b html -W --keep-going docs/ docs/_build/html
 ```
 
+To preview the built documentation locally, start Python's built-in HTTP server and open `http://localhost:8000` in your browser:
+
+```bash
+python3 -m http.server 8000 --directory docs/_build/html
+```
+
 ## Publishing a Nightly Release
 
 Maintainers can publish a nightly release from the GitHub **Releases** page:

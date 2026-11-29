@@ -12,6 +12,14 @@ openpypeline.core.util.XML module
    :show-inheritance:
    :undoc-members:
 
+openpypeline.core.util.naming module
+------------------------------------
+
+.. automodule:: openpypeline.core.util.naming
+   :members:
+   :show-inheritance:
+   :undoc-members:
+
 openpypeline.core.util.prefs module
 -----------------------------------
 

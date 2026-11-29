@@ -94,6 +94,23 @@ class OpsProjDialogGUI(QtWidgets.QWidget):
     :vartype accept_btn: QtWidgets.QPushButton
     :ivar cancel_btn: Button closing the dialog without saving changes.
     :vartype cancel_btn: QtWidgets.QPushButton
+    :ivar proj_code_field: Line edit capturing the short uppercase project code (for example, ``"MP2601"``).
+    :vartype proj_code_field: QtWidgets.QLineEdit
+    :ivar naming_preset_combo: Dropdown selecting a built-in, JSON, or custom naming preset.
+    :vartype naming_preset_combo: QtWidgets.QComboBox
+    :ivar shot_wip_template_field: Line edit holding the shot WIP filename template.
+    :vartype shot_wip_template_field: QtWidgets.QLineEdit
+    :ivar shot_master_template_field: Line edit holding the shot master filename template.
+    :vartype shot_master_template_field: QtWidgets.QLineEdit
+    :ivar asset_wip_template_field: Line edit holding the asset WIP filename template.
+    :vartype asset_wip_template_field: QtWidgets.QLineEdit
+    :ivar asset_master_template_field: Line edit holding the asset master filename template.
+    :vartype asset_master_template_field: QtWidgets.QLineEdit
+    :ivar playblast_template_field: Line edit holding the playblast filename template.
+    :vartype playblast_template_field: QtWidgets.QLineEdit
+    :ivar naming_preview_label: Read-only label displaying live example shot, asset, and playblast filenames.
+    :vartype naming_preview_label: QtWidgets.QLabel
+
     """
 
     def __init__(self, parent: Optional[QtWidgets.QWidget] = None) -> None:
@@ -124,6 +141,21 @@ class OpsProjDialogGUI(QtWidgets.QWidget):
         self.proj_name_field = QtWidgets.QLineEdit()
         self.proj_name_field.setMaxLength(22)
         self.proj_name_field.setToolTip(localization.get_string("anno_projName"))
+
+        self.proj_code_field = QtWidgets.QLineEdit()
+        self.proj_code_field.setMaxLength(12)
+        self.proj_code_field.setPlaceholderText("e.g. MP2601")
+        self.proj_code_field.setToolTip(
+            localization.get_string(
+                "anno_projCode",
+                "Optional short uppercase production code used in token filenames (e.g. MP2601).",
+            )
+        )
+        settings_layout.addRow(
+            localization.get_string("lbl_projectCode", "Project Code:"),
+            self.proj_code_field,
+        )
+
 
         path_layout = QtWidgets.QHBoxLayout()
         self.proj_path_field = QtWidgets.QLineEdit()
@@ -200,9 +232,55 @@ class OpsProjDialogGUI(QtWidgets.QWidget):
         files_layout = QtWidgets.QGridLayout(files_group)
         files_group.setToolTip(localization.get_string("anno_masterName"))
 
+        # --- Naming Preset & Live Preview ---
         files_layout.addWidget(
-            QtWidgets.QLabel(localization.get_string("lbl_masterName")), 0, 0
+            QtWidgets.QLabel(localization.get_string("lbl_namingPreset", "Naming Preset:")),
+            2,
+            0,
         )
+        self.naming_preset_combo = QtWidgets.QComboBox()
+        files_layout.addWidget(self.naming_preset_combo, 2, 1, 1, 3)
+
+        self.custom_templates_widget = QtWidgets.QWidget()
+        tpl_layout = QtWidgets.QFormLayout(self.custom_templates_widget)
+        tpl_layout.setContentsMargins(0, 4, 0, 0)
+        tpl_layout.setFieldGrowthPolicy(QtWidgets.QFormLayout.AllNonFixedFieldsGrow)
+
+        self.shot_wip_template_field = QtWidgets.QLineEdit()
+        self.shot_master_template_field = QtWidgets.QLineEdit()
+        self.asset_wip_template_field = QtWidgets.QLineEdit()
+        self.asset_master_template_field = QtWidgets.QLineEdit()
+        self.playblast_template_field = QtWidgets.QLineEdit()
+
+        tpl_layout.addRow(
+            localization.get_string("lbl_shotWipTemplate", "Shot WIP:"),
+            self.shot_wip_template_field,
+        )
+        tpl_layout.addRow(
+            localization.get_string("lbl_shotMasterTemplate", "Shot Master:"),
+            self.shot_master_template_field,
+        )
+        tpl_layout.addRow(
+            localization.get_string("lbl_assetWipTemplate", "Asset WIP:"),
+            self.asset_wip_template_field,
+        )
+        tpl_layout.addRow(
+            localization.get_string("lbl_assetMasterTemplate", "Asset Master:"),
+            self.asset_master_template_field,
+        )
+        tpl_layout.addRow(
+            localization.get_string("lbl_playblastTemplate", "Playblast:"),
+            self.playblast_template_field,
+        )
+        files_layout.addWidget(self.custom_templates_widget, 3, 0, 1, 4)
+
+        self.naming_preview_label = QtWidgets.QLabel("")
+        self.naming_preview_label.setWordWrap(True)
+        self.naming_preview_label.setStyleSheet(
+            "color: #a8c7fa; font-family: monospace; font-size: 11px; padding: 4px;"
+        )
+        files_layout.addWidget(self.naming_preview_label, 4, 0, 1, 4)
+
         self.master_name_field = QtWidgets.QLineEdit("master")
         self.master_name_field.setToolTip(localization.get_string("anno_masterName"))
         files_layout.addWidget(self.master_name_field, 0, 1)

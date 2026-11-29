@@ -43,6 +43,13 @@ PROJECT_CONFIG_FIELDS = (
     "texturesfolder",
     "users",
     "userMode",
+    "project_code",
+    "naming_preset",
+    "shot_wip_template",
+    "shot_master_template",
+    "asset_wip_template",
+    "asset_master_template",
+    "playblast_template",
 )
 PROJECT_FOLDER_FIELDS = (
     "libraryfolder",
@@ -303,23 +310,46 @@ def get_project_info_string(proj_name: str) -> str:
     return info
 
 
-def get_users() -> list:
-    """Get the list of global project users from the users.json file.
+def get_user_records() -> list[dict[str, str]]:
+    """Return normalized ``{"name": ..., "initials": ...}`` records from ``openpypeline_users.json``.
 
-    :returns: A list of user names, or an empty list if the file is missing or unreadable.
-    :note: This function may raise exceptions if the users file is malformed.
+    Accepts both legacy plain-string entries (``"Alice"``) and dictionary
+    entries (``{"name": "Alice", "initials": "ABA"}``).
+
+    :returns: List of user record dictionaries.
     """
     proj_path = prefs.get_pref("ops_projectFilePath", "")
-    if not proj_path or str(proj_path).strip() in ["", "Not Set"]:
+    if not proj_path or str(proj_path).strip() in ("", "Not Set"):
         return []
     users_file = os.path.join(proj_path, "openpypeline_users.json").replace("\\", "/")
-    if os.path.isfile(users_file):
-        try:
-            with open(users_file, "r", encoding="utf-8") as f:
-                return json.load(f)
-        except Exception:
-            pass
-    return []
+    if not os.path.isfile(users_file):
+        return []
+    try:
+        with open(users_file, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+    except Exception:
+        return []
+
+    records: list[dict[str, str]] = []
+    for entry in raw if isinstance(raw, list) else []:
+        if isinstance(entry, str) and entry.strip():
+            name = entry.strip()
+            initials = re.sub(r"[^A-Za-z0-9]", "", name).upper()[:3]
+            records.append({"name": name, "initials": initials})
+        elif isinstance(entry, dict) and str(entry.get("name", "")).strip():
+            name = str(entry["name"]).strip()
+            raw_init = str(entry.get("initials", "")).strip()
+            initials = (
+                re.sub(r"[^A-Za-z0-9]", "", raw_init).upper()[:4]
+                or re.sub(r"[^A-Za-z0-9]", "", name).upper()[:3]
+            )
+            records.append({"name": name, "initials": initials})
+    return records
+
+
+def get_users() -> list[str]:
+    """Return the list of global project user names from ``openpypeline_users.json``."""
+    return [rec["name"] for rec in get_user_records()]
 
 
 def edit_users_save_file(users: list):
@@ -387,36 +417,51 @@ def proj_edit_users(*args):
             button_layout.addWidget(self.close_btn)
             layout.addLayout(button_layout)
 
-        def _refresh_list(self):
-            """Refresh the list of users displayed in the dialog.
-
-            :note: This method clears and repopulates the list widget with the current users.
-            """
+        def _refresh_list() -> None:
+            """Refresh the list of users and initials displayed in the dialog."""
             self.user_list.clear()
-            self.user_list.addItems(get_users())
+            for rec in get_user_records():
+                item = QtWidgets.QListWidgetItem(
+                    f"{rec['name']} ({rec['initials']})"
+                )
+                item.setData(QtCore.Qt.UserRole, rec["name"])
+                self.user_list.addItem(item)
 
-        def on_add(self):
-            """Prompt the user to add a new user name to the list.
-            :note: This method does not validate the input beyond checking for non-empty strings.
-            """
+        def on_add() -> None:
+            """Prompt for a user name and 2–4 character uppercase initials."""
             name, ok = QtWidgets.QInputDialog.getText(self, "Add User", "Enter Name:")
-            if ok and name.strip():
-                users = get_users()
-                if name.strip() not in users:
-                    users.append(name.strip())
-                    edit_users_save_file(users)
-                    self._refresh_list()
+            if not ok or not name.strip():
+                return
+            clean_name = name.strip()
+            default_init = re.sub(r"[^A-Za-z0-9]", "", clean_name).upper()[:3]
+            initials, ok_init = QtWidgets.QInputDialog.getText(
+                self,
+                "Artist Initials",
+                f"Enter 2–3 uppercase initials for {clean_name}:",
+                text=default_init,
+            )
+            if not ok_init:
+                return
+            clean_init = (
+                re.sub(r"[^A-Za-z0-9]", "", initials).upper()[:4] or default_init
+            )
 
-        def on_remove(self):
-            """Remove the selected users from the list.
+            records = [r for r in get_user_records() if r["name"] != clean_name]
+            records.append({"name": clean_name, "initials": clean_init})
+            edit_users_save_file(records)
+            _refresh_list()
 
-            :note: This method does not validate the selection beyond ensuring items are selected.
-            """
-            selected = [item.text() for item in self.user_list.selectedItems()]
-            if selected:
-                users = [user for user in get_users() if user not in selected]
-                edit_users_save_file(users)
-                self._refresh_list()
+        def on_remove() -> None:
+            """Remove the selected users from the list."""
+            selected_names = {
+                item.data(QtCore.Qt.UserRole) for item in self.user_list.selectedItems()
+            }
+            if selected_names:
+                records = [
+                    r for r in get_user_records() if r["name"] not in selected_names
+                ]
+                edit_users_save_file(records)
+                _refresh_list()
 
     dialog = EditUsersDialog()
     return dialog.exec()

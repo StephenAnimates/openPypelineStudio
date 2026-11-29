@@ -137,3 +137,17 @@ class ProjectConfig:
     users: str = ""
     #: User permission mode flag (defaults to ``"0"``).
     userMode: str = "0"
+    #: Optional short production/project code used in token-based filenames (for example, ``"MP2601"``).
+    project_code: str = ""
+    #: Naming convention preset identifier (``"classic"``, ``"academic"``, or ``"custom"``).
+    naming_preset: str = "classic"
+    #: Filename template for work-in-progress shot scenes and playblasts.
+    shot_wip_template: str = ""
+    #: Filename template for published master/render shot scenes.
+    shot_master_template: str = ""
+    #: Filename template for work-in-progress asset scenes and playblasts.
+    asset_wip_template: str = ""
+    #: Filename template for published/referenced asset master scenes.
+    asset_master_template: str = ""
+    #: Filename template for playblasts and review exports (defaults to active WIP stem when empty).
+    playblast_template: str = ""

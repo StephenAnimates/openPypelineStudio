@@ -50,6 +50,7 @@ VCS_HANDLERS: dict[str, Any] = {
 }
 
 #: Mapping of active-project path preference keys to :class:`ProjectConfig` fields.
+#: Mapping of active-project path preference keys to :class:`ProjectConfig` fields.
 PROJECT_PATH_PREFS: dict[str, Optional[str]] = {
     "ops_currProjectPath": None,
     "ops_libPath": "libraryfolder",
@@ -61,6 +62,18 @@ PROJECT_PATH_PREFS: dict[str, Optional[str]] = {
     "ops_archivePath": "archivefolder",
     "ops_deletePath": "deletedfolder",
 }
+
+#: Mapping of active-project naming preference keys to :class:`ProjectConfig` fields.
+PROJECT_NAMING_PREFS: dict[str, str] = {
+    "ops_project_code": "project_code",
+    "ops_naming_preset": "naming_preset",
+    "ops_shot_wip_template": "shot_wip_template",
+    "ops_shot_master_template": "shot_master_template",
+    "ops_asset_wip_template": "asset_wip_template",
+    "ops_asset_master_template": "asset_master_template",
+    "ops_playblast_template": "playblast_template",
+}
+
 
 class ProjectActionError(Exception):
     """An expected project operation failure that can be shown to the user."""
@@ -158,13 +171,18 @@ def _activate_registered_project(project_data: dict[str, Any]) -> bool:
         raise ProjectActionError(f"The project folder does not exist: {project_root}")
 
     prefs.set_pref("ops_currProjectName", project_data["name"])
-    for preference, field in PROJECT_PATH_PREFS.items():
-        value = project_root if field is None else os.path.join(project_root, str(project_data.get(field, "")))
-        prefs.set_pref(preference, value.replace("\\", "/"))
+    for preference, field in PROJECT_NAMING_PREFS.items():
+        default_val = "classic" if field == "naming_preset" else ""
+        prefs.set_pref(preference, str(project_data.get(field, default_val) or default_val))
     prefs.set_pref("ops_wip", project_data.get("wipname", "wip"))
     prefs.set_pref("ops_wipFormat", project_data.get("wipformat", "ma"))
     prefs.set_pref("ops_masterName", project_data.get("mastername", "master"))
     prefs.set_pref("ops_masterFormat", project_data.get("masterformat", "ma"))
+    prefs.set_pref("ops_project_code", project_data.get("project_code", ""))
+    prefs.set_pref("ops_naming_preset", project_data.get("naming_preset", ""))
+    prefs.set_pref("ops_shot_wip_template", project_data.get("shot_wip_template", ""))
+    prefs.set_pref("ops_shot_master_template", project_data.get("shot_master_template", ""))
+    prefs.set_pref("ops_playblast_template", project_data.get("playblast_template", ""))
     return True
 
 
@@ -189,8 +207,13 @@ def deactivate_project() -> None:
 
     Resets ``ops_currProjectName`` and all active project directory path preferences to empty strings.
     """
-    for key in ("ops_currProjectName", *PROJECT_PATH_PREFS.keys()):
+    for key in (
+        "ops_currProjectName",
+        *PROJECT_PATH_PREFS.keys(),
+        *PROJECT_NAMING_PREFS.keys(),
+    ):
         prefs.set_pref(key, "")
+
 
 
 def create_or_edit_project(mode: int, old_name: str, config: ProjectConfig) -> int:
@@ -602,12 +625,15 @@ def save_master(
 def record_playblast(context: ItemContext) -> bool:
     """Record a playblast for ``context`` using the active DCC file handler.
 
-    Resolves the item's directory via :func:`~openpypeline.core.ops_info.get_file_name` and passes an extensionless ``<item_folder>/playblast`` base path to
-    ``OpsEngine().file_handler.record_playblast`` so the host writes its configured container or image sequence format.
+    Resolves the item's directory via :func:`~openpypeline.core.ops_info.get_file_name`,
+    formats the playblast filename stem using :func:`~openpypeline.core.util.naming.format_filename_stem`,
+    and passes the extensionless target path to ``OpsEngine().file_handler.record_playblast``.
 
     :param context: Hierarchy coordinates of the target pipeline item.
     :returns: ``True`` if playblast recording succeeded, ``False`` if no compatible DCC handler is active or recording failed.
     """
+    from .util import naming
+
     dcc = OpsEngine().file_handler
     if dcc is None or not callable(getattr(dcc, "record_playblast", None)):
         logger.error("The active DCC does not support recording playblasts.")
@@ -618,7 +644,13 @@ def record_playblast(context: ItemContext) -> bool:
         logger.error("Could not determine target folder for playblast.")
         return False
 
-    base_path = os.path.join(folder, "playblast").replace("\\", "/")
+    pb_version = (
+        int(prefs.get_pref("ops_currOpenVersion", 0) or 0)
+        or ops_info.get_latest_wip_version(context)
+        or 1
+    )
+    stem = naming.format_filename_stem(context, "playblast", version=pb_version)
+    base_path = os.path.join(folder, stem).replace("\\", "/")
     return bool(dcc.record_playblast(base_path))
 
 

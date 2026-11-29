@@ -27,6 +27,8 @@ from openpypeline.core.models import ProjectConfig
 from openpypeline.ui import ops_ui_wrappers as opsUIWrappers
 from openpypeline.ui import ui_objects as UIObjects
 from openpypeline.ui.ops_proj_dialog_gui import OpsProjDialogGUI
+from openpypeline.core.models import ItemContext, ProjectConfig, Tab
+from openpypeline.core.util import naming
 
 
 class OpsProjDialogController(QtCore.QObject):
@@ -38,16 +40,13 @@ class OpsProjDialogController(QtCore.QObject):
     browsing, and submission. Host-specific subclasses may override
     :meth:`_create_view` and :meth:`_populate_from_host`.
 
-    :ivar UIObjects: Shared :class:`~openpypeline.ui.ui_objects.WindowManager`
-        singleton reference used to refresh sibling controllers after save.
+    :ivar UIObjects: Shared :class:`~openpypeline.ui.ui_objects.WindowManager` singleton reference used to refresh sibling controllers after save.
     :vartype UIObjects: openpypeline.ui.ui_objects.WindowManager
     :ivar view: Project creation/edit dialog widget managed by this controller.
     :vartype view: openpypeline.ui.ops_proj_dialog_gui.OpsProjDialogGUI
-    :ivar mode: Dialog operation mode—``0`` for creating a new project or ``1``
-        for editing an existing project.
+    :ivar mode: Dialog operation mode—``0`` for creating a new project or ``1`` for editing an existing project.
     :vartype mode: int
-    :ivar old_name: Original project name when :attr:`mode` is ``1`` (edit mode),
-        or ``""`` when creating a new project.
+    :ivar old_name: Original project name when :attr:`mode` is ``1`` (edit mode), or ``""`` when creating a new project.
     :vartype old_name: str
     """
 
@@ -99,6 +98,29 @@ class OpsProjDialogController(QtCore.QObject):
 
     def _connect_signals(self) -> None:
         """Connect dialog controls to their handlers and live field validation."""
+        self.view.proj_code_field.textEdited.connect(self._validate_project_code)
+        self.view.naming_preset_combo.currentIndexChanged.connect(
+            self._on_naming_preset_changed
+        )
+        for widget in (
+            self.view.proj_name_field,
+            self.view.proj_code_field,
+            self.view.master_name_field,
+            self.view.wip_name_field,
+            self.view.shot_wip_template_field,
+            self.view.shot_master_template_field,
+            self.view.asset_wip_template_field,
+            self.view.asset_master_template_field,
+            self.view.playblast_template_field,
+        ):
+            widget.textChanged.connect(self._update_naming_preview)
+        self.view.master_format_combo.currentTextChanged.connect(
+            self._update_naming_preview
+        )
+        self.view.wip_format_combo.currentTextChanged.connect(
+            self._update_naming_preview
+        )
+
         self.view.path_override_btn.clicked.connect(self._override_project_path)
 
         self.view.custom_users_chk.stateChanged.connect(
@@ -162,6 +184,90 @@ class OpsProjDialogController(QtCore.QObject):
     def _clear_warning(self) -> None:
         """Clear the validation warning label."""
         self.view.validation_warning_label.setText("")
+
+    def _validate_project_code(self, text: str) -> None:
+        """Sanitize ``proj_code_field`` to uppercase ASCII letters and digits."""
+        self._apply_validation(text.upper(), self.view.proj_code_field, r"[^A-Z0-9]")
+
+    def _refresh_naming_preset_combo(self, selected_key: str = "classic") -> None:
+        """Populate ``naming_preset_combo`` from built-in and JSON presets."""
+        self.view.naming_preset_combo.blockSignals(True)
+        self.view.naming_preset_combo.clear()
+        selected_idx = 0
+        for idx, (key, label) in enumerate(naming.get_available_presets()):
+            self.view.naming_preset_combo.addItem(label, key)
+            if key == selected_key:
+                selected_idx = idx
+        self.view.naming_preset_combo.setCurrentIndex(selected_idx)
+        self.view.naming_preset_combo.blockSignals(False)
+
+    def _on_naming_preset_changed(self, *args: Any) -> None:
+        """Populate template fields from the selected preset and update preview."""
+        del args
+        preset_key = self.view.naming_preset_combo.currentData() or "classic"
+        is_custom = preset_key == "custom"
+
+        if not is_custom:
+            spec = naming.NAMING_PRESETS.get(
+                preset_key, naming.NAMING_PRESETS["classic"]
+            )
+            self.view.shot_wip_template_field.setText(spec.get("shot_wip", ""))
+            self.view.shot_master_template_field.setText(spec.get("shot_master", ""))
+            self.view.asset_wip_template_field.setText(spec.get("asset_wip", ""))
+            self.view.asset_master_template_field.setText(spec.get("asset_master", ""))
+            self.view.playblast_template_field.setText(spec.get("playblast", ""))
+
+        if self.mode == 0:
+            for field in (
+                self.view.shot_wip_template_field,
+                self.view.shot_master_template_field,
+                self.view.asset_wip_template_field,
+                self.view.asset_master_template_field,
+                self.view.playblast_template_field,
+            ):
+                field.setReadOnly(not is_custom)
+
+        self._update_naming_preview()
+
+    def _update_naming_preview(self, *args: Any) -> None:
+        """Render live example filenames from the current dialog settings."""
+        del args
+        preset_key = self.view.naming_preset_combo.currentData() or "classic"
+        proj_code = self.view.proj_code_field.text().strip()
+        if not proj_code:
+            raw_name = self.view.proj_name_field.text().strip() or "MP2601"
+            proj_code = re.sub(r"[^A-Za-z0-9]", "", raw_name).upper()[:6]
+
+        overrides = {
+            "project_code": proj_code,
+            "naming_preset": preset_key,
+            "wip": self.view.wip_name_field.text().strip() or "wip",
+            "master": self.view.master_name_field.text().strip() or "master",
+            "ops_shot_wip_template": self.view.shot_wip_template_field.text().strip(),
+            "ops_shot_master_template": self.view.shot_master_template_field.text().strip(),
+            "ops_asset_wip_template": self.view.asset_wip_template_field.text().strip(),
+            "ops_asset_master_template": self.view.asset_master_template_field.text().strip(),
+            "ops_playblast_template": self.view.playblast_template_field.text().strip(),
+        }
+        w_ext = self.view.wip_format_combo.currentText().strip() or "ma"
+        m_ext = self.view.master_format_combo.currentText().strip() or "ma"
+
+        shot_ctx = ItemContext(Tab.SHOT, "sq01", "shot01", "anim")
+        asset_ctx = ItemContext(Tab.ASSET, "character", "hermies", "scpt")
+
+        try:
+            shot_wip = naming.format_filename_stem(shot_ctx, "workshop", 1, overrides)
+            shot_master = naming.format_filename_stem(shot_ctx, "master", 1, overrides)
+            asset_wip = naming.format_filename_stem(asset_ctx, "workshop", 1, overrides)
+            asset_master = naming.format_filename_stem(asset_ctx, "master", 1, overrides)
+            pb_stem = naming.format_filename_stem(shot_ctx, "playblast", 1, overrides)
+            self.view.naming_preview_label.setText(
+                f"Shot WIP:   {shot_wip}.{w_ext}  |  Master: {shot_master}.{m_ext}\n"
+                f"Asset WIP:  {asset_wip}.{w_ext}  |  Master: {asset_master}.{m_ext}\n"
+                f"Playblast:  {pb_stem}.mp4"
+            )
+        except ValueError as error:
+            self.view.naming_preview_label.setText(f"Template error: {error}")
 
     def _validate_name_field(
         self, text: str, line_edit: QtWidgets.QLineEdit
@@ -317,6 +423,7 @@ class OpsProjDialogController(QtCore.QObject):
             proj = opsProject.get_project(self.old_name)
             if proj:
                 self.view.proj_name_field.setText(proj.get("name", ""))
+                self.view.proj_code_field.setText(proj.get("project_code", ""))
                 self.view.proj_path_field.setText(proj.get("path", ""))
                 self.view.desc_field.setText(proj.get("description", ""))
                 self.view.creation_date_field.setText(proj.get("date", ""))
@@ -342,6 +449,31 @@ class OpsProjDialogController(QtCore.QObject):
                     proj.get("wipformat", "")
                 )
 
+                preset_key = proj.get("naming_preset", "classic") or "classic"
+                self._refresh_naming_preset_combo(preset_key)
+                self._on_naming_preset_changed()
+                if proj.get("shot_wip_template"):
+                    self.view.shot_wip_template_field.setText(
+                        proj["shot_wip_template"]
+                    )
+                if proj.get("shot_master_template"):
+                    self.view.shot_master_template_field.setText(
+                        proj["shot_master_template"]
+                    )
+                if proj.get("asset_wip_template"):
+                    self.view.asset_wip_template_field.setText(
+                        proj["asset_wip_template"]
+                    )
+                if proj.get("asset_master_template"):
+                    self.view.asset_master_template_field.setText(
+                        proj["asset_master_template"]
+                    )
+                if proj.get("playblast_template"):
+                    self.view.playblast_template_field.setText(
+                        proj["playblast_template"]
+                    )
+                self._update_naming_preview()
+
                 status = int(proj.get("status") or 1)
                 self.view.status_combo.setCurrentIndex(1 - status)
 
@@ -358,6 +490,17 @@ class OpsProjDialogController(QtCore.QObject):
                 else:
                     self.view.custom_users_field.setText("")
 
+                self.view.proj_code_field.setReadOnly(True)
+                self.view.naming_preset_combo.setEnabled(False)
+                for field in (
+                    self.view.shot_wip_template_field,
+                    self.view.shot_master_template_field,
+                    self.view.asset_wip_template_field,
+                    self.view.asset_master_template_field,
+                    self.view.playblast_template_field,
+                ):
+                    field.setReadOnly(True)
+
                 self.view.asset_lib_field.setReadOnly(True)
                 self.view.shot_lib_field.setReadOnly(True)
                 self.view.master_name_field.setReadOnly(True)
@@ -367,11 +510,17 @@ class OpsProjDialogController(QtCore.QObject):
         else:
             self.view.custom_users_chk.setChecked(False)
             self.view.proj_name_field.clear()
+            self.view.proj_code_field.clear()
             self.view.proj_path_field.clear()
             self.view.desc_field.clear()
             self.view.custom_users_field.clear()
 
             self._populate_from_host()
+
+            self.view.proj_code_field.setReadOnly(False)
+            self.view.naming_preset_combo.setEnabled(True)
+            self._refresh_naming_preset_combo("classic")
+            self._on_naming_preset_changed()
 
             self.view.asset_lib_field.setReadOnly(False)
             self.view.shot_lib_field.setReadOnly(False)
@@ -435,7 +584,15 @@ class OpsProjDialogController(QtCore.QObject):
             deletedfolder=new_deleted_loc,
             users=new_users,
             userMode=user_mode,
+            project_code=self.view.proj_code_field.text().strip().upper(),
+            naming_preset=self.view.naming_preset_combo.currentData() or "classic",
+            shot_wip_template=self.view.shot_wip_template_field.text().strip(),
+            shot_master_template=self.view.shot_master_template_field.text().strip(),
+            asset_wip_template=self.view.asset_wip_template_field.text().strip(),
+            asset_master_template=self.view.asset_master_template_field.text().strip(),
+            playblast_template=self.view.playblast_template_field.text().strip(),
         )
+
 
         try:
             result = opsActions.create_or_edit_project(

@@ -25,7 +25,7 @@ File-use notifications or locks should operate on project metadata within the us
 
 *(Hover over any status icon to view its tooltip description).*
 
-## <span title="Completed">🟢</span> Phase 1: Structural Foundation & Packaging (Completed)
+## <span title="Completed">🟢</span> Structural Foundation & Packaging (Completed)
 
 - [x] Isolate DCC-specific code (Move Maya scripts to `/openpypeline/app/maya/`).
 - [x] Rename and reorganize the legacy `/openpypeline/app/maya/core/openPypelineStudio` directory and its contents.
@@ -35,7 +35,7 @@ File-use notifications or locks should operate on project metadata within the us
 - [x] Remove excessive `sys.path` injection from entry scripts (`ops_loader.py`, `ops_dev_launcher.py`).
 - [x] Enforce standard PEP 8 Pythonic naming conventions across all files and directories (`opsActions.py` -> `ops_actions.py`, `camelCase` to `snake_case`).
 
-## <span title="Completed">🟢</span> Phase 2: UI Modernization & MVC Architecture (Completed)
+## <span title="Completed">🟢</span> UI Modernization & MVC Architecture (Completed)
 
 - [x] Port all legacy UIs to PySide6.
 - [x] Implement MVC for `ops_main_ui` (formerly `opsMainUI`) (Separating View from Controller).
@@ -50,7 +50,7 @@ File-use notifications or locks should operate on project metadata within the us
 - [x] Create legacy XML to JSON migration Add-ons (`ops_migrate_legacy_data`, `ops_migrate_legacy_notes`).
 - [x] Extract host-agnostic PySide views and controllers into `/openpypeline/ui/` with lightweight DCC subclasses under `/openpypeline/app/<host>/ui/`.
 
-## <span title="In Progress">🟡</span> Phase 3: Core Contracts & Host Adapter Architecture (In Progress)
+## <span title="In Progress">🟡</span> Core Contracts & Host Adapter Architecture (In Progress)
 
 - [x] Audit `ops_actions` and `ops_ui_wrappers` (formerly `opsActions` and `opsUIWrappers`) to ensure absolutely NO Maya commands (`import maya.cmds`) are used in the core logic.
 - [x] Relocate Agnostic Core Files (`ops_actions.py`, `ops_info.py`, `ops_project.py`, `ops_notes.py`) to the `/openpypeline/core/` directory.
@@ -58,41 +58,38 @@ File-use notifications or locks should operate on project metadata within the us
 - [x] Upgrade legacy XML-based history notes to JSON.
 - [x] Standardize Add-on System (Split Core-agnostic Add-ons vs DCC-specific Add-ons).
 - [x] Author an Add-on Developer Guide for studio TDs writing custom Python tools for the Add-ons menu.
-- [ ] Define a host adapter contract for common operations (for example open/save, publish, and supported exports), with explicit optional capabilities.
 - [x] Define host discovery and standalone behavior, including unsupported operation handling.
 - [x] Add adapter contract tests using lightweight test doubles (verified via `tests/test_host_adapters.py` and `tests/test_ops_engine.py`).
-- [ ] Route host-specific operations through adapters without importing application SDKs from the shared core.
-- [ ] Define host discovery and standalone behavior, including a clear result when an operation is unsupported by the active host.
-- [ ] Add adapter contract tests using lightweight test doubles so core behavior can be tested without installing DCC applications.
-- [ ] Implement FBX export/import support alongside USD and Alembic.
 - [x] Implement Data Classes (`ItemContext`, `ProjectConfig`) to replace excessive backend parameters.
 - [x] Replace Magic Numbers (`tab == 2`) and Strings with `Enum` classes for safer type checking.
+- [x] Implement configurable token-based file naming (`naming.py`) with `classic`, `production`, `custom`, and shared `openpypeline_naming.json` presets, live filename previews in the Project Dialog, `ops_artistInitials` in Global Settings, and the visual `NamingPresetEditorDialog` (verified via `tests/test_naming.py`).
+- [ ] Define a formal host adapter contract for common operations (open/save, publish, and supported exports) with explicit optional capabilities, and route remaining host-specific operations through adapters without importing application SDKs from the shared core.
+- [ ] Implement FBX export/import support alongside USD and Alembic.
 - [ ] Transition cross-platform path handling to `pathlib`.
 
-## <span title="In Progress">🟡</span> Phase 4: Localization & Polish (In Progress)
+## <span title="In Progress">🟡</span> Localization & Polish (In Progress)
 
 - [x] Create a core localization manager (`localization.py`).
 - [x] Apply localization to `ops_main_ui` (formerly `opsMainUI`) tooltips.
-- [ ] Extract all hardcoded UI text strings across all View files into localization dictionary files.
-- [ ] Complete string extraction across Project Manager and Save Master dialogs into `en.json`.
-- [ ] Extract controller warning/error messages into localization.
 - [x] Centralize UI assets (images/icons) into a DCC-agnostic `/resources/` folder and enforce `snake_case` naming.
+- [ ] Extract all remaining hardcoded UI text strings across all View files (including Project Manager, Save Master, and Naming Preset Builder dialogs) into `en.json`.
+- [ ] Extract controller warning/error messages into localization.
 - [ ] Test the centralized UI assets across different DCCs and display resolutions.
 - [ ] Update application and UI icons to modern, high-resolution formats.
 - [ ] Implement language hot-swapping in `ops_settings_gui` connected to `localization.load_language()`.
 - [ ] Evaluate supporting regional dialects for localization (e.g., `en_us.json` vs `en_uk.json`).
 
-## <span title="In Progress">🟡</span> Phase 5: Quality Assurance, Documentation & Integration Validation (In Progress)
+## <span title="In Progress">🟡</span> Quality Assurance, Documentation & Integration Validation (In Progress)
 
 - [x] Set up Sphinx documentation generation for the core Python API (`docs/conf.py`).
-- [x] Author narrative user guides (Getting Started, Maya Project Setup, Production Workflows, Architecture Migration).
+- [x] Author narrative user guides (Getting Started, Maya Project Setup, Production Workflows, Studio Customization, Architecture Migration).
 - [x] Configure automated Sphinx HTML documentation deployment to GitHub Pages via GitHub Actions (`.github/workflows/docs.yml`).
 - [x] Implement interactive image lightbox, custom CSS styling, and official vector logo branding in documentation.
 - [x] Document non-destructive deletion (`deleted/` folder), archiving, and Master publishing lifecycle rules.
 - [x] Create a development environment for testing the shared core independently of any DCC (verified via `python3 -m unittest discover -s tests -v` and documented in `docs/tests.rst`).
-- [ ] Add visual UI walkthrough screenshots for the Main Browser (Asset and Shot tabs) and Save Master dialog.
+- [x] Automate UI walkthrough screenshots (`scripts/generate_doc_screenshots.py`) for the Main Browser (Currently Open, Asset, and Shot tabs), Create Project dialog, Global Settings, and Naming Preset Builder.
+- [ ] Add automated screenshot capture and documentation walkthrough for the Save Master dialog.
 - [ ] Create a "Troubleshooting & FAQ" documentation page for common Maya path, permission, and cloud-sync questions.
-- [ ] Create a development environment for testing the shared core independently of any DCC.
 - [ ] Document a host/version support matrix, integration dependencies, and tested capabilities.
 - [ ] Create repeatable interactive smoke-test instructions for each host integration.
 - [ ] Write Unit Tests for Controller classes (Mocking the Views).
@@ -100,22 +97,23 @@ File-use notifications or locks should operate on project metadata within the us
 - [ ] Add automated tests for common file-format workflows where the host adapter supports them (including OpenUSD and Alembic).
 - [ ] Require core tests and the relevant host smoke tests before marking an integration supported.
 
-## <span title="Waiting to Start">⚪</span> Phase 6: Application Integrations (Waiting to Start)
+## <span title="In Progress">🟡</span> Application Integrations (In Progress)
 
 Integrations are developed and validated incrementally against the host adapter contract. The sequence below preserves the project's current priority order; existing application directories are starting points, not proof of complete or supported integrations.
 
-- [ ] Develop Substance 3D Painter integration (`/openpypeline/app/substance_painter/`).
-- [ ] Develop a ZBrush integration (`/openpypeline/app/zbrush/`).
-- [ ] Develop a Unity integration (`/openpypeline/app/unity/`).
-- [ ] Develop or validate the Nuke integration (`/openpypeline/app/nuke/`).
-- [ ] Develop Substance 3D Designer integration (`/openpypeline/app/substance_designer/`).
-- [ ] Develop Substance 3D Modeler integration (`/openpypeline/app/substance_modeler/`).
-- [ ] Develop or validate the Houdini integration (`/openpypeline/app/houdini/`).
-- [ ] Develop an Unreal Engine integration (`/openpypeline/app/unreal_engine/`).
-- [ ] Develop a Blender integration (`/openpypeline/app/blender/`).
-- [ ] Develop a standalone/headless mode for workflows that do not require a DCC.
+- [x] Autodesk RV / Open RV integration (`review_player.py` auto-detection and `rvpush` session reuse, cross-format movie/image-sequence playblast discovery, and the `Sequence Dailies Review` core add-on in `ops_review_sequence.py`).
+- [ ] Standalone / headless mode for workflows that do not require a DCC.
+- [ ] Substance 3D Painter integration (`/openpypeline/app/substance_painter/`).
+- [ ] ZBrush integration (`/openpypeline/app/zbrush/`).
+- [ ] Unity integration (`/openpypeline/app/unity/`).
+- [ ] Nuke integration (`/openpypeline/app/nuke/`).
+- [ ] Substance 3D Designer integration (`/openpypeline/app/substance_designer/`).
+- [ ] Substance 3D Modeler integration (`/openpypeline/app/substance_modeler/`).
+- [ ] Houdini integration (`/openpypeline/app/houdini/`).
+- [ ] Unreal Engine integration (`/openpypeline/app/unreal_engine/`).
+- [ ] Blender integration (`/openpypeline/app/blender/`).
 
-## <span title="In Progress">🟡</span> Phase 7: Production Services & External Integrations (In Progress)
+## <span title="In Progress">🟡</span> Production Services & External Integrations (In Progress)
 
 Keep service integrations such as version control and production tracking separate from DCC adapters so they can be reused across hosts. Projects remain local; users may place them in folders synchronized by a service they already use. Git, SVN, and Perforce handlers are available in the codebase, but self-hosted VCS setup is not the default workflow.
 
@@ -123,7 +121,7 @@ Keep service integrations such as version control and production tracking separa
 - [x] Hook VCS `publish()` method into `ops_actions.py` for mastering workflows.
 - [x] Author cloud deployment guide for Perforce (Helix Core) free tier on AWS/GCP/Azure (`docs/perforce_setup.rst`).
 - [ ] Add VCS selection dropdown (`None`, `Perforce`, `Git`, `SVN`) and workspace configuration to the Project Editor dialog (`ops_proj_dialog_gui.py`).
-- [ ] Implement Autodesk Flow Production Tracking (ShotGrid) API integration (`/openpypeline/core/trackers/shotgrid.py`).
+- [ ] Implement Autodesk Flow Production Tracking (ShotGrid) API integration (`/openpypeline/core/trackers/shotgrid.py`), including automatic upload of newly captured viewport thumbnails (`Take Snapshot`) as entity thumbnails and newly recorded playblasts (`Rec Playblast`) as linked **Version** entities with playable media alongside local storage.
 - [x] Add Maya advisory file-in-use notices under the active project root, without integrating with or providing file synchronization.
 - [x] Record session, user, machine, file, start time, and heartbeat; show expired notices as possibly stale rather than deleting them automatically.
 - [x] Before Maya saves, warn and ask for confirmation when another notice exists or the on-disk file size/modification time changed since open.

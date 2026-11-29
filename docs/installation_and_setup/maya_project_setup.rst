@@ -53,7 +53,6 @@ Decide where the project directory should live before setting up either applicat
 
 
 
-
 Next Steps
 ----------
 In the next step, we will run the openPypeline Studio setup script to configure the Maya environment for the project. See :doc:`run_OPS_setup_script` for the detailed steps, or click the **Next** button below to continue to the next section of this guide.
