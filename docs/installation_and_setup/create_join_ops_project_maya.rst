@@ -8,7 +8,7 @@ When openPypeline Studio launches, it checks the local project registry. If no p
 * **Create New Project:** Select this to configure your current Maya workspace as a new openPypeline project.
 * **Join Existing Project:** Select this if a teammate has already configured the project and you are connecting your local synchronized copy or version control checkout.
 
-.. figure:: /images/choose_initial_project_setup.png
+.. figure:: /_static/images/choose_initial_project_setup.png
    :alt: openPypeline Studio prompt to create a new project or join an existing one
    :width: 80%
    :align: center
@@ -22,7 +22,7 @@ The first artist in a team (or solo artist) creates the project by configuring t
 
 1. Choose **Create New Project** (or navigate to :menuselection:`Project` > :menuselection:`Project Manager...` > :menuselection:`New...`), the project creation dialog opens:
 
-.. figure:: /images/create_new_project_window.png
+.. figure:: /_static/images/create_new_project_window.png
    :alt: openPypeline Studio Create New Project dialog showing project settings and folders
    :width: 80%
    :align: center
@@ -52,7 +52,7 @@ The path cannot be edited directly. Use **Override...** only if you intentionall
 
    If you click the Accept button, and the project already exists, you will see the following warning. Click the **OK** button, and either create a new porject, or cancel the new project creation to join one that already exists.
 
-.. figure:: /images/warning_existing_project.png
+.. figure:: /_static/images/warning_existing_project.png
    :alt: The openPypeline Studio error that indicates a project with the same name and location already exists.
    :width: 40%
    :align: center
@@ -67,6 +67,6 @@ OPS saves a project manifest (``.openpypeline/project.json``), creates the confi
 
 For a team project, wait for cloud synchronization to finish or commit the new files, including ``.openpypeline/project.json``, to SVN before asking other artists to join. See :doc:`create_join_ops_project_maya` for the steps to add artists to the project.
 
-Next Steps
-----------
+.. rubric:: Next Steps
+
 In the next step, each artist on the team synchronizes or checks out the same project folder and sets Maya's current project to their local copy, then runs the openPypeline Studio setup script and joins the existing project. See :doc:`join_an_existing_ops_project` for the detailed steps, or click the **Next** button below to continue to the next section of this guide.

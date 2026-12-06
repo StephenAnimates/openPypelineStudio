@@ -21,7 +21,7 @@ Step-by-Step: How to Join
 3. **Launch openPypeline Studio:**
    Run the openPypeline launcher script. If no projects are registered in your local registry yet, openPypeline automatically displays the welcome prompt:
 
-   .. figure:: /images/choose_initial_project_setup.png
+   .. figure:: /_static/images/choose_initial_project_setup.png
       :alt: openPypeline Studio prompt to create a new project or join an existing one
       :width: 80%
       :align: center
@@ -48,7 +48,6 @@ This architecture allows each artist's local registry to point to their own loca
 
    **Advisory File Locks:** When collaborating across shared cloud storage, openPypeline's file-use notices are **advisory**, warning you when a teammate has a scene open. Cloud sync services update files asynchronously and cannot guarantee real-time distributed file locks. Always confirm sync status before modifying shared files.
 
-Next Steps
-----------
+.. rubric:: Next Steps
 
 Now that you have joined the project, you are ready to begin production work. Proceed to :doc:`start_using_ops` to learn daily launch shortcuts and shelf integration.

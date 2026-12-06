@@ -38,7 +38,7 @@ This will add the openPypeline package to your Python path and open the **openPy
   - Click the :guilabel:`Browse...` button to choose a custom directory.
   - Click the :guilabel:`Default` button at any time to restore the prefilled default path.
 
-.. figure:: /images/openPypelineStudio_Setup_window.png
+.. figure:: /_static/images/openPypelineStudio_Setup_window.png
    :alt: openPypeline Studio Setup window showing the default project registry path
    :width: 80%
    :align: center
@@ -48,6 +48,6 @@ This will add the openPypeline package to your Python path and open the **openPy
 6. Click the :guilabel:`Accept` button to save the configuration and launch openPypeline Studio.
 7. Close the **Script Editor** window.
 
-Next Steps
-----------
+.. rubric:: Next Steps
+
 After running the setup script, you can create or join an OPS project in Maya. See :doc:`create_join_ops_project_maya` for instructions, or click the **Next** button.

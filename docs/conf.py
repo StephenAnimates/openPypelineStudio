@@ -1,19 +1,13 @@
 """
 Sphinx configuration for openPypeline Studio documentation.
 
-To build the HTML documentation locally, open Terminal on macOS, a terminal emulator on Linux, or PowerShell or Command Prompt on Windows. From the repository root (the folder containing ``docs/`` and ``openpypeline/``), run:
-    sphinx-apidoc -f -o docs/ openpypeline/
-    sphinx-build -b html -W --keep-going docs/ docs/_build/html
+To regenerate the API reference pages, build the HTML documentation locally
+with warnings treated as errors, and preview it on ``http://localhost:8000``::
 
-    TO OPEN THE HTML DOCUMENTATION IN A BROWSER, RUN:
-    open docs/_build/html/index.html
-
-    Or combine all of the above into a single command:
-
-    sphinx-apidoc -f -o docs/ openpypeline/ && sphinx-build -b html -W --keep-going docs/ docs/_build/html && open docs/_build/html/index.html
-
-The first command regenerates the tracked API reference pages in ``docs/``. Run it locally when you want those generated changes included in a commit. GitHub Actions on this repo also regenerates the pages and builds the documentation for pull requests and pushes, but changes made in its checkout are not committed back to the repo. Running the HTML build locally is optional if you are relying on CI for validation.
+    rm -f docs/openpypeline*.rst && sphinx-apidoc -f -o docs/ openpypeline/ && sphinx-build -b html -W --keep-going docs/ docs/_build/html
+    python3 -m http.server 8000 --directory docs/_build/html
 """
+
 
 from pathlib import Path
 import sys
@@ -50,6 +44,7 @@ autodoc_mock_imports = [
     "bpy",
     "unreal",
     "PySide6",
+    "PySide2",
 ]
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
@@ -63,6 +58,7 @@ napoleon_include_init_with_doc = True
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
 }
+intersphinx_timeout = 10
 
 # MyST Markdown parser options
 myst_heading_anchors = 3
@@ -81,6 +77,7 @@ source_suffix = {
 html_theme = "sphinx_rtd_theme"
 html_title = f"{project} {release}"
 html_logo = "_static/logo.svg"
+html_favicon = "_static/logo.svg"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
 html_js_files = ["image-lightbox.js"]

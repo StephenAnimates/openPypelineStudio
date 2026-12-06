@@ -29,7 +29,7 @@ After the openPypeline Studio script folder is in the proper Maya script locatio
    3. Enter a name for the new project, and set its location.
    4. Click the :guilabel:`Accept` button to create the new Maya project directory. This will also create a ``workspace.mel`` file and the project folders, such as ``scenes``, ``sourceimages``, and ``images``.
 
-.. figure:: /images/maya_project_window.png
+.. figure:: /_static/images/maya_project_window.png
    :alt: Maya's New Project window
    :width: 80%
    :align: center
@@ -53,6 +53,6 @@ Decide where the project directory should live before setting up either applicat
 
 
 
-Next Steps
-----------
+.. rubric:: Next Steps
+
 In the next step, we will run the openPypeline Studio setup script to configure the Maya environment for the project. See :doc:`run_OPS_setup_script` for the detailed steps, or click the **Next** button below to continue to the next section of this guide.

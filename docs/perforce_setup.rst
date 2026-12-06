@@ -80,7 +80,8 @@ By default, Perforce communicates over port **1666**. You must open this port in
 * **AWS:** EC2 -> Security Groups -> Edit Inbound Rules (Add Custom TCP, Port 1666).
 * **Azure:** Virtual Machine -> Networking -> Add inbound port rule (Port 1666).
 
-4. Next Steps
--------------
+4. .. rubric:: Next Steps
+
+---
 
 Once your server is running, you can configure your ``openPypeline`` project settings to use ``perforce`` as the VCS type. Ensure your local machine has the ``p4`` command-line tool installed, as ``openPypeline`` uses it to communicate with the server.
