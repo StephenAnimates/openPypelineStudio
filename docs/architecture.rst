@@ -1,10 +1,10 @@
 Architecture
 ============
 
-OpenPypeline Studio (OPS) is a modular, multi-tier Python framework designed to manage digital asset production, scene versioning, and project workflows across creative Digital Content Creation (DCC) applications.
+OpenPypeline Studio (OPS) is a modular, multi-tier Python framework designed to manage digital :term:`assets <Asset>` production, scene versioning, and project workflows across creative Digital Content Creation (DCC) applications.
 
 The framework is architected to balance two competing requirements:
-1. **Host-Neutral Pipeline Logic:** Reusable asset management, version tracking, project resolution, and cloud synchronization logic that can execute in any Python environment (including headless render nodes, CI/CD runners, and standalone tools).
+1. **Host-Neutral Pipeline Logic:** Reusable :term:`assets <Asset>` management, version tracking, project resolution, and cloud synchronization logic that can execute in any Python environment (including headless render nodes, CI/CD runners, and standalone tools).
 2. **Deep DCC Integration:** Native, context-aware integration with host application SDKs (Autodesk Maya, SideFX Houdini, Foundry Nuke, etc.) for scene manipulation, referencing, file export, and in-app artist dialogs.
 
 This page documents the structural tiers, core data models, DCC abstraction patterns, persistence models, and ongoing architectural evolution of openPypeline Studio.
@@ -66,7 +66,7 @@ OpenPypeline Studio is organized into five distinct architectural layers. Depend
 Layer Responsibilities
 ~~~~~~~~~~~~~~~~~~~~~~
 
-1. **Presentation Layer:** Implemented in PySide6/Qt. It presents pipeline assets and shot hierarchies to the artist. Controllers react to user gestures, collect context, and delegate operations to ``core/ops_actions.py``.
+1. **Presentation Layer:** Implemented in PySide6/Qt. It presents pipeline :term:`Assets <Asset>` and shot hierarchies to the artist. Controllers react to user gestures, collect context, and delegate operations to ``core/ops_actions.py``.
 2. **Host Integration & Adapter Layer:** Houses code that directly invokes a specific DCC's SDK (such as ``maya.cmds``, ``hou``, or ``nuke``). It implements scene loading, saving, referencing, and plugin verification.
 3. **Engine & Dispatcher Layer:** The ``OpsEngine`` acts as a dynamic bridge. It inspects the Python runtime, identifies the host environment, and loads the corresponding adapter module without hardcoding host imports into the core.
 4. **Core Domain & Actions Layer:** Pure, reusable pipeline logic. It manages item naming rules, directory resolution, WIP version increments, master publish promotions, advisory concurrency tracking, and VCS operations.
@@ -80,7 +80,7 @@ To eliminate long, error-prone argument lists inherited from legacy pipeline scr
 The Unified 3-Level Hierarchy (ItemContext)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-All creative assets and shot tasks in OPS are represented by a standardized 3-level tree encapsulated in an ``ItemContext`` dataclass:
+All creative :term:`Assets <Asset>` and shot tasks in OPS are represented by a standardized 3-level tree encapsulated in an ``ItemContext`` dataclass:
 
 .. code-block:: python
 
@@ -91,7 +91,7 @@ All creative assets and shot tasks in OPS are represented by a standardized 3-le
        level2: str = ""  # Asset Name or Shot Number
        level3: str = ""  # Component / Sub-process / Department
 
-This unified structure allows the same core actions, versioning logic, and file helpers to operate polymorphically across both assets and shots:
+This unified structure allows the same core actions, versioning logic, and file helpers to operate polymorphically across both :term:`Assets <Asset>` and shots:
 
 .. list-table:: Hierarchy Mapping
    :widths: 20 25 25 30
@@ -122,7 +122,7 @@ The ``ProjectConfig`` dataclass encapsulates the full configuration manifest for
 
 * **Identity:** Project name, root filesystem path, description, status (active/inactive), creation date, and deadline.
 * **Naming Conventions:** WIP folder name (default: ``wip``), Master base name (default: ``master``), and file formats (``.ma``, ``.mb``, ``.usd``, ``.abc``).
-* **Folder Structure:** Relative subdirectories for asset libraries (``scenes/assets``), shots (``scenes``), textures (``sourceimages``), scripts (``scripts``), renders (``images/renders``), archives (``archive``), and deleted items (``deleted``).
+* **Folder Structure:** Relative subdirectories for :term:`assets <Asset>` libraries (``scenes/assets``), shots (``scenes``), textures (``sourceimages``), scripts (``scripts``), renders (``images/renders``), archives (``archive``), and deleted items (``deleted``).
 
 Host Abstraction & Dynamic Engine Dispatch
 ------------------------------------------
@@ -305,7 +305,7 @@ According to the project `Roadmap <https://github.com/StephenAnimates/openPypeli
 1. **Strictly Headless Core:** Decoupling all Qt and host dependencies from ``openpypeline/core/``. The core will be importable in pure Python 3.11+ environments for automated tests, CLI utilities, and render farm automation.
 2. **Formal HostFileHandlerBase Protocol:** Introducing an explicit Python ``Protocol`` or ``ABC`` with type annotations defining the exact contract for DCC adapters.
 3. **Decoupled Event Bus:** Implementing an observer/event pattern so host callbacks (scene opened, before save, selection changed) publish events rather than directly calling UI controller methods.
-4. **Standalone App Launcher:** Enabling openPypeline's Qt UI to run as a standalone asset browser outside any DCC, with the ability to launch scenes into Maya, Houdini, or Nuke on demand.
+4. **Standalone App Launcher:** Enabling openPypeline's Qt UI to run as a standalone :term:`assets <Asset>` browser outside any DCC, with the ability to launch scenes into Maya, Houdini, or Nuke on demand.
 
 Contributor Guidance
 --------------------

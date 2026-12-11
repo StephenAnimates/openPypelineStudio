@@ -1,7 +1,7 @@
 Daily Iterations (WIPs)
 =======================
 
-Day-to-day production work in openPypeline Studio revolves around saving incremental **Work-in-Progress (WIP)** iterations for **assets** and **shots**, capturing visual previews for dailies review, and publishing approved **Masters** downstream. While shot layout and animation can begin using proxy or early blockout geometry before an asset is finished, initial progress on characters, props, and environments must be published as a **Master** before those assets can be referenced into shots.
+Day-to-day production work in openPypeline Studio revolves around saving incremental **Work-in-Progress (WIP)** iterations for **:term:`assets <Asset>`** and **shots**, capturing visual previews for dailies review, and publishing approved **Masters** downstream. While shot layout and animation can begin using proxy or early blockout geometry before an asset is finished, initial progress on characters, props, and environments must be published as a **Master** before those :term:`assets <Asset>` can be referenced into shots.
 
 Once an asset or shot is opened from the **Asset Browser** or **Shot Browser**, the **Currently Open** tab provides your primary iteration, preview, and publishing controls.
 
@@ -24,7 +24,7 @@ Assets (characters, props, environments, and vehicles) are developed independent
 
 1. **Open or Create an Asset Component:** Select an asset type, asset, and department component (such as ``model``, ``rig``, or ``surface``) in the **Asset Browser** and open the latest WIP (or create a new one).
 2. **Save Incremental WIPs:** Click :guilabel:`Save WIP...` in the **Currently Open** tab to save the next numbered iteration (for example, ``hermies_rig_wip_0001.ma`` -> ``hermies_rig_wip_0002.ma``, or ``MP2601_character_hermies_RIG_v01_ABA.ma`` -> ``v02``). Enter a concise artist comment describing your changes for the item's history log.
-3. **Capture Viewport Thumbnails:** Click :guilabel:`Take Snapshot` to capture a viewport preview image (``preview.jpg``). Viewport snapshots are primarily used on assets (and initial shot staging) so leads and animators can visually identify models and rigs in the **Preview** panel across all browser tabs.
+3. **Capture Viewport Thumbnails:** Click :guilabel:`Take Snapshot` to capture a viewport preview image (``preview.jpg``). Viewport snapshots are primarily used on :term:`assets <Asset>` (and initial shot staging) so leads and animators can visually identify models and rigs in the **Preview** panel across all browser tabs.
 4. **Master the Asset for Shots:** When an asset reaches a milestone ready for layout or animation, click :guilabel:`Master...` (or publish the component master). openPypeline Studio archives the previous master and writes the clean production master (such as ``hermies_rig.ma`` or ``MP2601_character_hermies_MR.ma``) that shots reference.
 
 Shot Workflow: Assembling Assets & Animating
@@ -38,7 +38,7 @@ Once initial asset masters exist, sequence and shot work begins in the **Shot Br
 
 1. **Start a Shot & Reference Mastered Assets:** Open or create a shot component in the **Shot Browser**. Use the **Asset Browser**'s :guilabel:`Reference` action to bring published character, prop, and environment masters into the shot scene. When an asset is updated and re-mastered later in production, shots referencing that master receive the updated rig or model automatically.
 2. **Iterate Shot WIPs:** As blocking, animation, or lighting progresses, click :guilabel:`Save WIP...` to record numbered iterations (for example, ``shot01_anim_wip_0001.ma`` or ``MP2601_sq01_shot01_ANIM_v01_ABA.ma``) with production notes.
-3. **Record Viewport Playblasts:** While static snapshots work well for assets and initial shot staging, animated shots rely on **playblasts** (also referred to as *flipbooks* or *viewport previews* in other DCCs) for motion and timing dailies.
+3. **Record Viewport Playblasts:** While static snapshots work well for :term:`assets <Asset>` and initial shot staging, animated shots rely on **playblasts** (also referred to as *flipbooks* or *viewport previews* in other DCCs) for motion and timing dailies.
 
 Playblasts and Dailies Review
 -----------------------------

@@ -1,7 +1,7 @@
 Unity Integration
 =================
 
-Unity is a prioritized target for openPypeline Studio's real-time engine integrations. Designed for game developers, virtual production teams, and real-time interactive experiences, the Unity integration connects openPypeline's versioned creative assets directly into Unity projects.
+Unity is a prioritized target for openPypeline Studio's real-time engine integrations. Designed for game developers, virtual production teams, and real-time interactive experiences, the Unity integration connects openPypeline's versioned creative :term:`assets <Asset>` directly into Unity projects.
 
 Support Status & Target Specifications
 --------------------------------------

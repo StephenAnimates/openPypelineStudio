@@ -13,7 +13,7 @@ When an artist or lead removes an Asset, Component, Shot, or Asset Type using th
 
 Archiving and Retrieving Items
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-As the production progresses, completed assets or abandoned shot iterations can clutter browser lists. Rather than deleting them, openPypeline provides an archiving workflow:
+As the production progresses, completed :term:`assets <Asset>` or abandoned shot iterations can clutter browser lists. Rather than deleting them, openPypeline provides an archiving workflow:
 
 * **Archiving:** Right-click an asset or component and choose :menuselection:`Archive...` (or use the Archive tools under the :menuselection:`Tools` menu). This moves the scene files into the project's ``archive/`` directory and removes them from the active browser view.
 * **Retrieving:** Archived items can be restored to the active pipeline at any time via the Archive tools, returning their full version history to the browser.

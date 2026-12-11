@@ -116,7 +116,7 @@ Accessing Pipeline Context & Services
 Refreshing the UI After Changes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-If your add-on creates or modifies projects, assets, or shots on disk and you want the active openPypeline window to reflect those changes immediately, access the shared window manager:
+If your add-on creates or modifies projects, :term:`Assets <Asset>`, or shots on disk and you want the active openPypeline window to reflect those changes immediately, access the shared window manager:
 
 .. code-block:: python
 

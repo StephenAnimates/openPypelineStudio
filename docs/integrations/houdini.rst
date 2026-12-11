@@ -1,7 +1,7 @@
 SideFX Houdini Integration
 ==========================
 
-SideFX Houdini is supported through openPypeline Studio's host adapter layer. It enables procedural artists, FX TDs, and technical directors to manage Houdini scene files, increment WIP versions, and merge production assets within the openPypeline hierarchy.
+SideFX Houdini is supported through openPypeline Studio's host adapter layer. It enables procedural artists, FX TDs, and technical directors to manage Houdini scene files, increment WIP versions, and merge production :term:`assets <Asset>` within the openPypeline hierarchy.
 
 Support Status & Requirements
 -----------------------------
