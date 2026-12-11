@@ -1,7 +1,7 @@
 About openPypeline Studio
 =========================
 
-**openPypeline Studio** is the modernized, Python-based successor to the original **openPipeline** framework, an open-source framework for managing animation production data and workflow.
+:program:`openPypeline Studio` is the modernized, Python-based successor to the original **openPipeline** framework, an open-source framework for managing animation production data and workflow.
 
 It continues the original project's purpose but is a separate Python codebase, not the original MEL-based implementation.
 

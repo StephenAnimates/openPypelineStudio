@@ -1,43 +1,70 @@
 Start Using openPypeline Studio
 ================================
 
-Once openPypeline Studio is installed and your initial project is configured, you do not need to run the setup script again. 
+Once :program:`openPypeline Studio` is installed and your initial project is configured, you do not need to run the setup script again.
 
-Daily Launch Shortcut
----------------------
+Launching Daily Production Workflows
+------------------------------------
 
-Launch the main openPypeline Studio user interface at any time by running:
+Launch the main :program:`openPypeline Studio` user interface at any time by running the following code snippet, which imports Maya's openPypeline loader and calls ``openPypeline()`` to open the main interface.
 
 .. code-block:: python
 
    from openpypeline.app.maya import loader
    loader.openPypeline()
 
-.. tip::
+Create a Maya Shelf Button
+--------------------------
 
-   **To Create a Maya Shelf Button:**
+There are two ways to create a :dfn:`Maya Shelf` button in Maya that will launch :program:`openPypeline Studio`. The first method is to drag and drop the Python snippet from the :guilabel:`Script Editor` to the shelf. The second method is to create a new shelf button in the :guilabel:`Shelf Editor`.
+
+To Create a Maya Shelf Button
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
    1. Select the Maya shelf where you want the button to appear (the Custom shelf is a good choice).
-   2. Open the **Script Editor** window (:menuselection:`Windows` > :menuselection:`General Editors` > :menuselection:`Script Editor`).
-   3. Select the Python snippet in Maya's Script Editor.
-   4. :kbd:`MMB` (Middle Mouse Button) + Drag the code to the shelf. On macOS you can hold down the :kbd:`Option` key while dragging to create a new shelf button.
-   5. You will be prompted to **Save script to shelf as type**, click the :guilabel:`Python` button.
-   5. In the **Shelf Button Editor**, enter a name for the button and click :guilabel:`Accept`.
+   2. Open the :guilabel:`Script Editor` window (:menuselection:`Windows` > :menuselection:`General Editors` > :menuselection:`Script Editor`).
+   3. In the Script Editor, choose :menuselection:`Tabs` > :menuselection:`New Tab`. In the :guilabel:`Source Type` window, choose :guilabel:`Python`.
+   4. Copy the launch code from above and paste it into the new Python tab.
+   5. Select the launch code in the Script Editor.
+   6. :kbd:`MMB` + drag the selected code to the shelf you chose in step 1. On macOS, hold down :kbd:`Option` while dragging to create a new shelf button.
+   7. Maya will prompt you to **Save script to shelf as type**. Click the :guilabel:`Python` button.
+   8. Right-click the new shelf button and choose :guilabel:`Edit` to open the :guilabel:`Shelf Editor`.
+   9. Choose the :guilabel:`Shelves` tab and select the shelf where you created the button. Which is **Custom** if you followed the steps above.
+   10. In the :guilabel:`Rename Field`, enter ``openPypeline Studio``.
+   11. Optionally, to add a tooltip, enter ``Start up openPypeline Studio`` in the :guilabel:`Tooltip` field. The tooltip appears when a user hovers over the shelf button.
+   12. Click :guilabel:`Save All Shelves` to save the new shelf button.
 
-   Alternatively, a shelf button can be created from the **Shelf Editor**.
-   1. Select the code in the **Script Editor** window and copy it.
-   2. Create a new shelf button by clicking the gear icon on the left side of the shelf and selecting :menuselection:`Shelf Editor`.
-   3. In the **Shelf Editor**, in the **Shelves** tab, on the right side, click the :menuselection:`New Item` button, and:
-      A. In the :guilabel:`Rename Field`, change the name to **openPypeline Studio**. Optionally, change the icon by clicking the :guilabel:`Folder` button to the right of Icon Name and selecting the **openPypeline Studio** icon which is located in the images folder of the openPypeline Studio installation folder in the Maya script folder. You can create a tooltip by entering **Start up openPypeline Studio** in the :guilabel:`Tooltip` field. The tooltip will appear when the user hovers over the button.
-      B. Click the **Command** tab.
-      C. Click the :menuselection:`Python` radio button at the top to the right of :guilabel:`Language`.
-      D. In the field below (the empty space), paste the code from the Script Editor into it.
+To create a shelf button from the Maya Shelf Editor
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   1. Open the :guilabel:`Script Editor` window (:menuselection:`Windows` > :menuselection:`General Editors` > :menuselection:`Script Editor`).
+   2. In the Script Editor, choose :menuselection:`Tabs` > :menuselection:`New Tab`. In the :guilabel:`Source Type` window, choose :guilabel:`Python`.
+   3. Copy the launch code from above and paste it into the new Python tab.
+   4. Open the :guilabel:`Shelf Editor` by clicking the gear icon to the left of the Maya shelf and choosing :guilabel:`Shelf Editor`.
+   5. In the Shelf Editor, click the :guilabel:`Shelves` tab and select the shelf where you want the button to appear. Click :guilabel:`New Item`.
+
+      * In the :guilabel:`Rename Field`, enter :guilabel:`openPypeline Studio`.
+      * To assign an icon, click the :guilabel:`Folder` button beside the :guilabel:`Icon Name` field. In the file browser, navigate to the ``images`` folder in the openPypeline Studio installation directory and select the openPypeline Studio icon.
+      * To add a tooltip, enter ``Start up openPypeline Studio`` in the :guilabel:`Tooltip` field. The tooltip appears when a user hovers over the shelf button.
+      * Click the :guilabel:`Command` tab.
+      * Select the :guilabel:`Python` radio button beside :guilabel:`Language`.
+      * Paste the launch code into the command field below the language options.
+      * Click :guilabel:`Save All Shelves` to save the new shelf button.
 
 .. figure:: /_static/images/maya_shelf_editor.png
    :alt: The Maya Shelf Editor window showing the button creation dialog with the Python code pasted into the command field.
    :width: 300px
-   :align: center
+   :align: right
 
-   The Maya Shelf Editor window showing the button creation dialog with the Python code pasted into the command field.
+   The :guilabel:`Shelf Editor` window showing the button creation dialog with the Python code pasted into the command field.
+
+Troubleshooting Common Launch Issues
+------------------------------------
+
+1. ModuleNotFoundError: the package is not on Maya’s Python path.
+2. If the Setup dialog does not appear, confirm that setup completed for the current Maya installation.
+3. If the wrong project opens, verify the :term:`Active project` or re-run project selection.
+4. If the openPypeline Studio UI does not appear, confirm Maya is using the supported Python/PySide environment.
 
 .. rubric:: Next Steps
 

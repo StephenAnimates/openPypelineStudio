@@ -1,7 +1,7 @@
 Host Integrations & Support
 ===========================
 
-openPypeline Studio (OPS) is designed to unify multi-application studio pipelines. While core project configuration, versioning rules, and advisory concurrency are host-neutral, openPypeline provides application-specific integrations to interface natively with each Digital Content Creation (DCC) tool.
+OpenPypeline Studio (OPS) is designed to unify multi-application studio pipelines. While core project configuration, versioning rules, and advisory concurrency are host-neutral, openPypeline provides application-specific integrations to interface natively with each Digital Content Creation (DCC) tool.
 
 This page outlines the current support status, implemented capabilities, and target roadmap across all supported, in-development, and planned creative applications.
 

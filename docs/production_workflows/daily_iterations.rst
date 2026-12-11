@@ -52,7 +52,7 @@ Recording Playblasts
 2. Configure your preferred format and codec in your host's playblast settings (in Maya, **Windows > Playblast > Option Box** supports ``avfoundation`` ``.mp4``/``.mov``, ``avi``, ``webm``, and numbered ``image`` sequences).
 3. In the **Currently Open** tab of openPypeline Studio, click :guilabel:`Rec Playblast`.
 
-OpenPypeline Studio saves the playblast inside the item's folder using the active project's naming convention (for example, ``shot01_anim_playblast.mp4`` or ``MP2601_sq01_shot01_ANIM_v02_ABA.mp4``) and automatically detects the newest recording across formats and operating systems.
+OpenPypeline Studio saves the playblast inside the item's folder using the :term:`Active project`'s naming convention (for example, ``shot01_anim_playblast.mp4`` or ``MP2601_sq01_shot01_ANIM_v02_ABA.mp4``) and automatically detects the newest recording across formats and operating systems.
 
 Viewing Playblasts in Open RV / RV
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

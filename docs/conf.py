@@ -79,11 +79,26 @@ html_title = f"{project} {release}"
 html_logo = "_static/logo.svg"
 html_favicon = "_static/logo.svg"
 html_static_path = ["_static"]
+html_context = {
+    "docs_repo_url": "https://github.com/StephenAnimates/OpenPipeline",
+    "docs_repo_branch": "master",
+    "display_vcs_links": False,
+}
 html_css_files = ["custom.css"]
-html_js_files = ["image-lightbox.js"]
+html_js_files = [
+    'kbd_tooltips.js',
+    'image-lightbox.js',
+    'theme_toggle.js',
+    'glossary_tooltips.js',
+]
+
 html_theme_options = {
     "logo_only": False,
     "navigation_depth": 4,
     "collapse_navigation": False,
     "style_external_links": True,
 }
+
+tippy_anchor_parent_selector = "div.rst-content"
+tippy_tip_selector = "figure, table, img, p, aside, div.admonition, div.literal-block-wrapper, dd"
+tippy_add_class = "has-tippy"

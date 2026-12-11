@@ -1,9 +1,9 @@
 Welcome to openPypeline Studio
 ==============================
 
-**OpenPypeline Studio** (OPS) is a locally installed framework for managing creative production projects and workflows. Maya is its first supported host. The project is developing toward a shared, host-neutral core with application-specific integrations for additional creative software.
+:program:`openPypeline Studio` (OPS) is a locally installed framework for managing creative production projects and workflows. Maya is its first supported host. The project is developing toward a shared, host-neutral core with application-specific integrations for additional creative software.
 
-Animation Teams using **openPypeline Studio** are able to keep project folders in cloud storage and sync services they already use, such as *Google Drive*, *iCloud Drive*, *OneDrive*, or *Dropbox*, and work with those folders through their local OPS installation.
+Animation Teams using :program:`openPypeline Studio` are able to keep project folders in cloud storage and sync services they already use, such as *Google Drive*, *iCloud Drive*, *OneDrive*, or *Dropbox*, and work with those folders through their local OPS installation.
 
 Project direction and planned work are tracked in the `project roadmap <https://github.com/StephenAnimates/openPypelineStudio/blob/master/ROADMAP.md>`_.
 
@@ -59,6 +59,12 @@ The Maya integration can publish advisory file-use notices in a project folder a
    authoring_host_integrations
    addon_developer_guide
    architecture_migration
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Reference
+
+   glossary
 
 API reference
 -------------

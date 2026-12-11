@@ -183,13 +183,13 @@ openPypeline Studio cleanly separates local user configuration, machine-specific
      - Sync / VCS Rule
    * - **User Preferences**
      - ``~/.openpypeline/user_prefs.json``
-     - Local artist settings: preferred user name, window layouts, last active project, and credentials.
+     - Local artist settings: preferred user name, window layouts, last :term:`Active project`, and credentials.
      - **Never share** (User-private).
    * - **Machine Project Registry**
      - ``<configured_path>/openpypeline_projects.json``
      - Local registry mapping project names to local machine paths.
      - **Never share** (Machine-specific absolute paths).
-   * - **Shared Project Manifest**
+   * - **Shared :term:`Project manifest`**
      - ``<project_root>/.openpypeline/project.json``
      - Portable project settings: relative folder layout, naming tokens, active file formats, and user roster.
      - **Always share** (Commit to SVN/Git or sync via cloud).
@@ -200,7 +200,7 @@ openPypeline Studio cleanly separates local user configuration, machine-specific
 
 .. important::
 
-   **Why the Machine Registry Must Not Be Synced:** Different team members frequently mount or clone projects at different absolute paths (e.g., ``/Users/Shared/Projects/...`` on macOS vs. ``D:\Projects\...`` on Windows). The local machine registry maps project names to local paths, whereas the project manifest inside ``<project_root>/.openpypeline/project.json`` uses strictly relative paths.
+   **Why the Machine Registry Must Not Be Synced:** Different team members frequently mount or clone projects at different absolute paths (e.g., ``/Users/Shared/Projects/...`` on macOS vs. ``D:\Projects\...`` on Windows). The local machine registry maps project names to local paths, whereas the :term:`Project manifest` inside ``<project_root>/.openpypeline/project.json`` uses strictly relative paths.
 
 Lifecycle & Data Flow Walkthroughs
 ----------------------------------

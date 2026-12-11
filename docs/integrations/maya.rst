@@ -34,7 +34,7 @@ OpenPypeline coordinates with Maya's native workspace system:
 
 .. important::
 
-   Always ensure that Maya's current workspace (:menuselection:`File` > :menuselection:`Set Project`) matches openPypeline's active project root. Keeping them identical ensures that textures, scene references, and cache paths resolve reliably using relative paths.
+   Always ensure that Maya's current workspace (:menuselection:`File` > :menuselection:`Set Project`) matches openPypeline's :term:`Active project` root. Keeping them identical ensures that textures, scene references, and cache paths resolve reliably using relative paths.
 
 Supported File Formats & Plugins
 --------------------------------

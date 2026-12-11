@@ -1,7 +1,7 @@
-Studio Customization
-====================
+Customization
+=============
 
-openPypeline Studio (OPS) is designed to adapt to your studio's specific pipeline conventions, naming standards, and visual branding. This guide outlines how technical directors and production leads can customize project appearances, directory topologies, naming tokens, user rosters, and localization strings.
+OpenPypeline Studio (OPS) is designed to adapt to your studio's specific pipeline conventions, naming standards, and visual branding. This guide outlines how technical directors and production leads can customize project appearances, directory topologies, naming tokens, user rosters, and localization strings.
 
 Custom Project Branding & Icons
 -------------------------------
@@ -259,7 +259,7 @@ The global user list is stored alongside your project registry in ``openpypeline
 Per-Project User Assignment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When creating or editing a project in the Project Manager, you can filter which artists from the global list are assigned to that specific production. The project manifest (``.openpypeline/project.json``) records only the participating team members, ensuring that user dropdowns in the UI remain uncluttered.
+When creating or editing a project in the Project Manager, you can filter which artists from the global list are assigned to that specific production. The :term:`Project manifest` (``.openpypeline/project.json``) records only the participating team members, ensuring that user dropdowns in the UI remain uncluttered.
 
 Localization & String Customization
 -----------------------------------
@@ -298,6 +298,6 @@ To localize openPypeline Studio for international teams (e.g., Spanish, French, 
 See Also
 --------
 
-* :doc:`configuration`: Detailed technical specifications for project manifests and user preferences.
+* :doc:`configuration`: Detailed technical specifications for :term:`Project manifests <Project manifest>` and user preferences.
 * :doc:`production_workflows/index`: Detailed production guidelines for WIPs, Masters, and advisory locking.
 * :doc:`perforce_setup`: Setting up cloud version control for distributed remote teams.

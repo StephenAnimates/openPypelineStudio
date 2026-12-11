@@ -29,7 +29,7 @@ This is a core design principle of openPypeline Studio:
 
 .. note::
 
-   Master filenames follow the active project's naming convention—for example, ``hermies_asset.ma`` and ``shot01_shot.ma`` under the *Classic openPipeline* preset, or ``MP2601_character_hermies_MR.ma`` and ``MP2601_sq01_shot01.ma`` under the *Studio Production* preset. See :doc:`../customization` to configure presets or custom templates.
+   Master filenames follow the :term:`Active project`'s naming convention—for example, ``hermies_asset.ma`` and ``shot01_shot.ma`` under the *Classic openPipeline* preset, or ``MP2601_character_hermies_MR.ma`` and ``MP2601_sq01_shot01.ma`` under the *Studio Production* preset. See :doc:`../customization` to configure presets or custom templates.
 
 The Save Master Switchboard
 ---------------------------

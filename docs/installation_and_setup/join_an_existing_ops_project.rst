@@ -16,7 +16,7 @@ Step-by-Step: How to Join
    Ensure the shared project folder is fully synchronized to your local computer via your team's cloud storage (Google Drive, Dropbox, OneDrive) or checked out from Perforce / SVN.
 
 2. **Set Your Host Workspace:**
-   Open Maya (or your host DCC) and set its active project directory to your local synchronized copy (:menuselection:`File` > :menuselection:`Set Project`).
+   Open Maya (or your host DCC) and set its :term:`Active project` directory to your local synchronized copy (:menuselection:`File` > :menuselection:`Set Project`).
 
 3. **Launch openPypeline Studio:**
    Run the openPypeline launcher script. If no projects are registered in your local registry yet, openPypeline automatically displays the welcome prompt:

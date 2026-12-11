@@ -1,0 +1,58 @@
+{% extends "!layout.html" %}
+
+{% block document %}
+{% set page_source_url = docs_repo_url ~ "/blob/" ~ docs_repo_branch ~ "/docs/" ~ pagename ~ page_source_suffix %}
+{% set page_edit_url = docs_repo_url ~ "/edit/" ~ docs_repo_branch ~ "/docs/" ~ pagename ~ page_source_suffix %}
+<div class="content-icon-container" role="group" aria-label="Page tools">
+{% if has_source and sourcename %}
+  <div class="view-this-page">
+    <a class="muted-link" href="{{ page_source_url|e }}?plain=true" title="View this page">
+      <svg aria-hidden="true" focusable="false"><use href="#svg-eye"></use></svg>
+      <span class="visually-hidden">View this page</span>
+    </a>
+  </div>
+  <div class="edit-this-page">
+    <a class="muted-link" href="{{ page_edit_url|e }}" rel="edit" title="Edit this page">
+      <svg aria-hidden="true" focusable="false"><use href="#svg-pencil"></use></svg>
+      <span class="visually-hidden">Edit this page</span>
+    </a>
+  </div>
+{% endif %}
+  <div class="theme-toggle-container theme-toggle-content">
+    <button id="rtd-theme-toggle" class="theme-toggle" type="button" aria-label="Toggle Light / Dark / Auto color theme" title="Toggle Light / Dark / Auto color theme">
+      <svg class="theme-icon-when-auto-light" aria-hidden="true" focusable="false"><use href="#svg-sun-with-moon"></use></svg>
+      <svg class="theme-icon-when-auto-dark" aria-hidden="true" focusable="false"><use href="#svg-moon-with-sun"></use></svg>
+      <svg class="theme-icon-when-dark" aria-hidden="true" focusable="false"><use href="#svg-moon"></use></svg>
+      <svg class="theme-icon-when-light" aria-hidden="true" focusable="false"><use href="#svg-sun"></use></svg>
+      <span class="visually-hidden">Toggle color theme</span>
+    </button>
+  </div>
+  <button class="toc-overlay-icon" type="button" data-toggle="wy-nav-top" aria-label="Toggle table of contents" title="Toggle table of contents">
+    <svg aria-hidden="true" focusable="false"><use href="#svg-toc"></use></svg>
+  </button>
+</div>
+<svg class="content-icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <path d="M12 5c-5.5 0-9.5 7-9.5 7s4 7 9.5 7 9.5-7 9.5-7-4-7-9.5-7Zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9Zm0-2a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <path d="M3 17.25V21h3.75L17.8 9.95l-3.75-3.75L3 17.25Zm17.7-10.2a1 1 0 0 0 0-1.4l-2.35-2.35a1 1 0 0 0-1.4 0l-1.83 1.83 3.75 3.75 1.83-1.83Z"/>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM11 1h2v4h-2Zm0 18h2v4h-2ZM1 11h4v2H1Zm18 0h4v2h-4ZM4.22 5.64l1.42-1.42 2.83 2.83-1.42 1.42ZM15.54 16.96l1.42-1.42 2.83 2.83-1.42 1.42ZM18.36 4.22l1.42 1.42-2.83 2.83-1.42-1.42ZM7.04 15.54l1.42 1.42-2.83 2.83-1.42-1.42Z"/>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <path d="M12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-6-6V4Zm0-4h2v3h-2Zm9 11h3v2h-3Zm-9 9h2v4h-2Zm6.36-14.78 2.12-2.12 1.42 1.42-2.12 2.12ZM3.64 18.36l2.12-2.12 1.42 1.42-2.12 2.12ZM2 11h3v2H2Zm14.5 1a4.5 4.5 0 1 0 4.5 4.5H19a2.5 2.5 0 1 1-2.5-2.5Z"/>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <path d="M19.5 14A8 8 0 0 1 10 4.5 8 8 0 1 0 19.5 14ZM17 2h2v3h-2Zm4 4 2 2-1.4 1.4-2-2ZM20 11h3v2h-3Z"/>
+  </symbol>
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <path d="M3 5h2v2H3Zm4 0h14v2H7ZM3 11h2v2H3Zm4 0h14v2H7ZM3 17h2v2H3Zm4 0h14v2H7Z"/>
+  </symbol>
+</svg>
+{{ super() }}
+{% endblock %}
