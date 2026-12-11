@@ -27,7 +27,7 @@ openPypeline organizes production data into a strict hierarchy:
 * **Asset Type:** Top-level category for :term:`assets <Asset>`, such as ``characters``, ``props``, ``sets``, or ``vehicles``.
 * **Asset:** A distinct production entity (e.g., ``hero``, ``table``, ``lamp``).
 * **Component:** A functional sub-division of an asset (e.g., ``model``, ``rig``, ``shading``, ``groom``). Components allow specialists to work in parallel on the same asset.
-* **Sequence:** A logical grouping of shots (e.g., ``sq01``).
+* **Sequence:** A logical grouping of :term:`Shots <Shot>` (e.g., ``sq01``).
 * **Shot:** A specific film or sequence unit (e.g., ``sh010``, ``sh020``) where :term:`assets <Asset>` are animated, lit, or rendered.
 * **WIP (Work in Progress):** The working scene file that artists iterate on daily (formerly called *Workshop* in legacy openPipeline).
 * **Master:** An approved, frozen production scene intended for review, scene referencing, or downstream pipeline steps.

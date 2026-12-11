@@ -14,7 +14,7 @@ The project dialog and ``ProjectConfig`` model cover the following settings:
 
 * **Identity and status:** project name, root path, description, active/inactive status, creation date, and deadline. Project names are limited to 22 characters in the dialog.
 * **WIP and Master naming:** WIP folder/name and Master name, with a selected file format. The model defaults to ``wip`` and ``master`` and ``ma``; available dialog formats are ``ma``, ``mb``, ``usd``, ``usda``, ``abc``, and ``fbx``.
-* **Project folders:** asset library, shot scenes, scripts, textures, renders, particles, archive, and deleted-item locations. The model defaults include ``scenes/assets`` for the asset library, ``scenes`` for shots, ``scripts``, ``sourceimages``, ``images/renders``, ``particles``, ``archive``, and ``deleted``.
+* **Project folders:** asset library, shot scenes, scripts, textures, renders, particles, archive, and deleted-item locations. The model defaults include ``scenes/assets`` for the asset library, ``scenes`` for :term:`shots <Shot>`, ``scripts``, ``sourceimages``, ``images/renders``, ``particles``, ``archive``, and ``deleted``.
 * **Users:** an optional per-project user list selected from the global user list.
 
 Folder values are project-relative locations in the dialog's normal workflow. The dialog changes spaces to underscores, removes characters outside letters, numbers, underscores, and slashes, and converts backslashes to forward slashes. Review the resolved paths and naming terms before using a project in production.
@@ -49,7 +49,7 @@ Shared path resolution uses the selected project paths together with the browser
        components/<component>/
          <wip name>/
 
-WIP files are placed in a subfolder named for the WIP term (``wip`` by default), with a four-digit incrementing suffix. Asset or shot Masters are named at the item root. Component file names include the parent asset or shot name. Actual extensions and paths depend on the selected project settings and browser context.
+WIP files are placed in a subfolder named for the WIP term (``wip`` by default), with a four-digit incrementing suffix. Asset or shot Masters are named at the item root. :term:`Component` file names include the parent asset or shot name. Actual extensions and paths depend on the selected project settings and browser context.
 
 The project model also includes archive and deleted-item folder locations. Their presence in the model does not mean every action involving those locations has identical behavior across hosts.
 

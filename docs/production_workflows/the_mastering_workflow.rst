@@ -25,7 +25,7 @@ While WIP iterations are numbered (for example, ``hermies_rig_wip_0001.ma`` or `
 This is a core design principle of openPypeline Studio:
 
 * **Insulated Artist Iteration:** Artists are free to test, experiment, and save dozens of daily WIP versions without affecting other team members.
-* **Seamless Downstream Updates:** Downstream scenes (such as rigs referencing models, or shots referencing rigs) link to the static Master file. Whenever a new Master is published, that file is replaced in place—and every shot referencing it automatically receives the latest upstream model or rig upon opening without manual repathing.
+* **Seamless Downstream Updates:** Downstream scenes (such as rigs referencing models, or :term:`shots <Shot>` referencing rigs) link to the static Master file. Whenever a new Master is published, that file is replaced in place—and every shot referencing it automatically receives the latest upstream model or rig upon opening without manual repathing.
 
 .. note::
 
@@ -38,8 +38,8 @@ The **Save Master** dialog exposes several publishing options:
 
 * **Import References:**
 
-  - *For Asset Masters:* Importing references bakes referenced components (such as a model inside a rig) directly into the file so shots receive a single self-contained asset. Unloaded references prompt you to keep or remove them.
-  - *For Shot Masters:* Shot files generally **keep references live** so animated shots continuously receive updates from upstream asset Masters. Only import references when freezing a shot for final caching or rendering.
+  - *For Asset Masters:* Importing references bakes referenced components (such as a model inside a rig) directly into the file so :term:`shots <Shot>` receive a single self-contained asset. Unloaded references prompt you to keep or remove them.
+  - *For Shot Masters:* Shot files generally **keep references live** so animated :term:`shots <Shot>` continuously receive updates from upstream asset Masters. Only import references when freezing a shot for final caching or rendering.
 
 * **Delete Display Layers:** Automatically removes temporary artist display layers, leaving a clean Outliner hierarchy for rigging, lighting, and rendering.
 * **Custom Master Command:** A custom Python or MEL command executed immediately before saving the Master.

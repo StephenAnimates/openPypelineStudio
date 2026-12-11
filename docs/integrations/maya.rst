@@ -27,6 +27,7 @@ After downloading openPypeline Studio into your Maya scripts folder and completi
 
 Workspace Synchronization
 -------------------------
+
 OpenPypeline coordinates with Maya's native workspace system:
 
 * **Maya Workspace:** Defined by ``workspace.mel`` and standard Maya directories (``scenes``, ``sourceimages``, ``images``).
@@ -48,11 +49,15 @@ openPypeline's Maya file handler automatically loads required Maya plugins when 
 Key Maya Features
 -----------------
 
-Asset & Shot Browser
-~~~~~~~~~~~~~~~~~~~~
-Browse your production hierarchy directly inside Maya:
-* **Assets (Tab 2):** ``Type`` (e.g., characters, props) $\rightarrow$ ``Asset`` $\rightarrow$ ``Component`` (e.g., model, rig, surface).
-* **Shots (Tab 3):** ``Sequence`` $\rightarrow$ ``Shot`` $\rightarrow$ ``Process`` (e.g., layout, anim, light, fx).
+:term:`Assets <Asset>` & :term:`Shots <Shot>` Browser
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The Asset and Shot browsers organize work into three levels. Select an entry at
+each level to identify the item or task you want to open:
+
+* **Assets Tab:** :term:`Asset Type` groups similar assets (for example, ``characters`` or ``props``); an **Asset** is one production entity (for example, ``hero``); and a **Component** is a department's work area for that asset (for example, ``model``, ``rig``, or ``surface``). For example, ``characters > hero > rig`` is the rigging work area for the hero character.
+* **Shots Tab:** A **Sequence** groups related :term:`shots <Shot>` (for example, ``sq01``); a **Shot** is one production unit within it (for example, ``sh010``); and a **Process** identifies the department or stage working on that shot (for example, ``layout``, ``anim``, ``light``, or ``fx``). For example, ``sq01 > sh010 > anim`` is the animation work area for shot 010.
+
+The selected hierarchy supplies the context for actions such as opening a scene, saving a WIP, and publishing a Master. The third level is a work area, not another asset or shot; it can be left unselected when working at the parent level.
 
 WIP Iteration
 ~~~~~~~~~~~~~

@@ -65,7 +65,7 @@ Configurable Folder Roles
      - Non-destructive backups of superseded Master files.
    * - **Deleted Items**
      - ``deleted``
-     - Safe quarantine for removed :term:`Assets <Asset>` and shots.
+     - Safe quarantine for removed :term:`Assets <Asset>` and :term:`Shots <Shot>`.
 
 .. important::
 
@@ -74,7 +74,7 @@ Configurable Folder Roles
 Customizing Department Components
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Components divide complex :term:`Assets <Asset>` and shots into parallel department tasks. While the standard pipeline includes components like ``model``, ``rig``, and ``surface``, you can define any custom department names:
+:term:`Components <Component>` divide complex :term:`Assets <Asset>` and :term:`Shots <Shot>` into parallel department tasks. While the standard pipeline includes components like ``model``, ``rig``, and ``surface``, you can define any custom department names:
 
 * **3D Animation:** ``layout``, ``blocking``, ``anim``, ``cleanup``
 * **Creature Effects:** ``groom``, ``hair``, ``cloth``, ``muscles``

@@ -5,7 +5,7 @@ OpenPypeline Studio (OPS) implements several safeguards to protect production da
 
 Non-destructive deletion
 ~~~~~~~~~~~~~~~~~~~~~~~~
-When an artist or lead removes an Asset, Component, Shot, or Asset Type using the :guilabel:`Remove` button:
+When an artist or lead removes an Asset, Component, Shot, or :term:`Asset Type` using the :guilabel:`Remove` button:
 
 * Files are **not permanently deleted** from the hard drive.
 * The entire directory structure for the removed item is moved into the project's configured ``deleted/`` folder.

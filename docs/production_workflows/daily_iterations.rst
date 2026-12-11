@@ -1,7 +1,7 @@
 Daily Iterations (WIPs)
 =======================
 
-Day-to-day production work in openPypeline Studio revolves around saving incremental **Work-in-Progress (WIP)** iterations for **:term:`assets <Asset>`** and **shots**, capturing visual previews for dailies review, and publishing approved **Masters** downstream. While shot layout and animation can begin using proxy or early blockout geometry before an asset is finished, initial progress on characters, props, and environments must be published as a **Master** before those :term:`assets <Asset>` can be referenced into shots.
+Day-to-day production work in openPypeline Studio revolves around saving incremental **Work-in-Progress (WIP)** iterations for **:term:`assets <Asset>`** and **:term:`shots <Shot>`**, capturing visual previews for dailies review, and publishing approved **Masters** downstream. While shot layout and animation can begin using proxy or early blockout geometry before an asset is finished, initial progress on characters, props, and environments must be published as a **Master** before those :term:`assets <Asset>` can be referenced into :term:`shots <Shot>`.
 
 Once an asset or shot is opened from the **Asset Browser** or **Shot Browser**, the **Currently Open** tab provides your primary iteration, preview, and publishing controls.
 

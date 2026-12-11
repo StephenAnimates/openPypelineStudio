@@ -91,7 +91,7 @@ All creative :term:`Assets <Asset>` and shot tasks in OPS are represented by a s
        level2: str = ""  # Asset Name or Shot Number
        level3: str = ""  # Component / Sub-process / Department
 
-This unified structure allows the same core actions, versioning logic, and file helpers to operate polymorphically across both :term:`Assets <Asset>` and shots:
+This unified structure allows the same core actions, versioning logic, and file helpers to operate polymorphically across both :term:`Assets <Asset>` and :term:`Shots <Shot>`:
 
 .. list-table:: Hierarchy Mapping
    :widths: 20 25 25 30
@@ -122,7 +122,7 @@ The ``ProjectConfig`` dataclass encapsulates the full configuration manifest for
 
 * **Identity:** Project name, root filesystem path, description, status (active/inactive), creation date, and deadline.
 * **Naming Conventions:** WIP folder name (default: ``wip``), Master base name (default: ``master``), and file formats (``.ma``, ``.mb``, ``.usd``, ``.abc``).
-* **Folder Structure:** Relative subdirectories for :term:`assets <Asset>` libraries (``scenes/assets``), shots (``scenes``), textures (``sourceimages``), scripts (``scripts``), renders (``images/renders``), archives (``archive``), and deleted items (``deleted``).
+* **Folder Structure:** Relative subdirectories for :term:`assets <Asset>` libraries (``scenes/assets``), :term:`shots <Shot>` (``scenes``), textures (``sourceimages``), scripts (``scripts``), renders (``images/renders``), archives (``archive``), and deleted items (``deleted``).
 
 Host Abstraction & Dynamic Engine Dispatch
 ------------------------------------------
