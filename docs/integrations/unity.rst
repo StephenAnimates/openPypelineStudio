@@ -21,7 +21,7 @@ In modern real-time workflows, Unity serves as the central assembly and interact
    * 3D Meshes and Rigs (FBX, USD) from Autodesk Maya.
    * PBR Textures (BaseColor, Metallic, Roughness, Normal) from Adobe Substance 3D Painter.
 2. **Scene Management:** Organizing Unity scene files (``.unity``) and prefabs (``.prefab``) within openPypeline shot and sequence hierarchies.
-3. **Automated Re-importing:** When a new model or texture Master is published, the Unity integration triggers automatic asset refreshes and updates prefab variants without breaking scene references.
+3. **Automated Re-importing:** When a new model or texture :term:`Master` is published, the Unity integration triggers automatic asset refreshes and updates prefab variants without breaking scene references.
 
 Integration Approaches
 ----------------------

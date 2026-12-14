@@ -22,7 +22,7 @@ Assets (characters, props, environments, and vehicles) are developed independent
    :alt: openPypeline Studio Asset Browser tab showing asset types, assets, and components
    :align: center
 
-1. **Open or Create an Asset Component:** Select an asset type, asset, and department component (such as ``model``, ``rig``, or ``surface``) in the **Asset Browser** and open the latest WIP (or create a new one).
+1. **Open or Create an Asset Component:** Select an asset type, asset, and department component (such as ``model``, ``rig``, or ``surface``) in the **Asset Browser** and open the latest :term:`WIP` (or create a new one).
 2. **Save Incremental WIPs:** Click :guilabel:`Save WIP...` in the **Currently Open** tab to save the next numbered iteration (for example, ``hermies_rig_wip_0001.ma`` -> ``hermies_rig_wip_0002.ma``, or ``MP2601_character_hermies_RIG_v01_ABA.ma`` -> ``v02``). Enter a concise artist comment describing your changes for the item's history log.
 3. **Capture Viewport Thumbnails:** Click :guilabel:`Take Snapshot` to capture a viewport preview image (``preview.jpg``). Viewport snapshots are primarily used on :term:`assets <Asset>` (and initial shot staging) so leads and animators can visually identify models and rigs in the **Preview** panel across all browser tabs.
 4. **Master the Asset for Shots:** When an asset reaches a milestone ready for layout or animation, click :guilabel:`Master...` (or publish the component master). openPypeline Studio archives the previous master and writes the clean production master (such as ``hermies_rig.ma`` or ``MP2601_character_hermies_MR.ma``) that shots reference.
@@ -60,7 +60,7 @@ Viewing Playblasts in Open RV / RV
 * **Single Item Review:** Click :guilabel:`View Playblast` in the **Currently Open** tab, **Asset Browser**, or **Shot Browser** to launch the selected item's latest playblast.
 * **Player Resolution:** When a **Review Player** executable is configured in **Global Settings**, openPypeline Studio launches Open RV or Autodesk RV directly (passing movie files or ``#``-padded image sequence masks such as ``MP2601_sq01_shot01_ANIM_v02_ABA.####.exr``). When left blank, it falls back to your operating system's default media player.
 
-Sequence Dailies Review
+:term:`Sequence` Dailies Review
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 To review an entire sequence in editorial order inside a single Open RV session:

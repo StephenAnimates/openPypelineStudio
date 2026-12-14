@@ -5,67 +5,70 @@ Glossary
    :sorted:
 
    Active project
-      The project currently selected for the running openPypeline Studio session. Its name and resolved folder paths are stored in the local user preferences.
+      The project currently selected in openPypeline Studio. Its name and folder locations are saved in the local user preferences.
 
    Add-on
-      A standard Python module discovered by the **Tools** menu loader. An add-on exposes a zero-argument ``run()`` function and may define ``ADDON_NAME``, ``ADDON_ENABLED``, and ``ADDON_TOOLTIP`` metadata.
+      An optional Python tool listed in the **Tools** menu. An add-on provides a ``run()`` function that starts the tool when selected.
 
    Asset
-      A distinct production entity, such as a character, prop, set, or vehicle.
+      A single :term:`Entity` in a project that is added to a :term:`Shot` such as a character, prop, set, or vehicle.
 
    Asset Type
       A top-level category used to organize assets, such as characters, props, sets, or vehicles.
 
    Component
-      A functional subdivision of an asset, such as modeling, rigging, shading, or grooming. Components let specialists work on different parts of an asset in parallel.
+      A department or task area within an asset, such as modeling, rigging, shading, or grooming. Components let artists work on different parts of an asset in parallel.
 
    DCC
-      Short for Digital Content Creation application. openPypeline uses host integrations for applications such as Maya, Houdini, Nuke, Substance 3D Painter, ZBrush, and Unity.
+      Short for Digital Content Creation application. This means a creative software application such as Maya, Houdini, Nuke, Substance 3D Painter, ZBrush, or Unity.
+
+   Entity
+      A generic production item—currently either an :term:`Asset` or :term:`Shot`—that is registered in an openPypeline project and has a corresponding folder on disk.
 
    Host adapter
-      The host-specific file and scene integration loaded by :class:`~openpypeline.ops_engine.OpsEngine`. It contains DCC API calls such as opening, saving, referencing, and exporting scenes while core pipeline logic remains host-agnostic.
+      The integration that connects openPypeline to a specific creative application. It handles application-specific actions such as opening, saving, referencing, and exporting scenes.
 
    ItemContext
-      A typed context object that identifies an asset or shot hierarchy location using a tab and up to three levels. It provides a consistent interface for core file, naming, and workflow operations.
+      An internal description of where an asset or shot appears in the project hierarchy. It records the selected tab and up to three hierarchy levels so file, naming, and workflow operations use the same location.
 
    Master
-      An approved production scene published from a WIP for review, scene referencing, or downstream work. Continue creative development in a WIP rather than editing a Master directly.
+      An approved production scene published from a :term:`WIP` for review, scene referencing, or downstream work. Continue creative development from the latest WIP instead of editing a Master directly.
 
    Maya project/workspace
-      The directory Maya treats as its current project. openPypeline Studio normally uses this directory as the project root as well.
+      The directory Maya treats as its current project. openPypeline Studio normally uses the same directory as the openPypeline project root.
 
    Naming preset
-      A named set of file naming templates and tokens used to generate WIP, Master, and playblast filenames. Presets can be built-in or custom and are configured per project.
+      A named collection of filename templates used to generate :term:`WIP`, :term:`Master`, and playblast filenames. Presets can be built-in or custom and are configured for each project.
 
    openPypeline project
-      A project configured by openPypeline Studio with a :term:`Project Manifest <Project manifest>` and pipeline folders. By default, its root is the current Maya workspace; it can be set to a different directory.
+      A project managed by openPypeline Studio. It has a :term:`Project Manifest <Project manifest>` and a set of pipeline folders. By default, its root is the current Maya workspace, but it can be set to another directory.
 
    openPypeline Studio
-      The host-neutral pipeline framework and application UI for managing project structure, scene versioning, assets, shots, publishing, and review workflows.
+      The application used to manage project folders, scene versions, assets, shots, publishing, and review workflows across supported creative applications.
 
    OpsEngine
-      The central dispatcher that detects the active host application and loads the matching host file adapter.
+      The central component that detects the active creative application and loads its matching integration.
 
    Playblast
-      A recorded movie or image-sequence preview of a viewport or scene state. openPypeline stores playblasts in the selected item folder and can launch them in a configured review player or the operating system's default player.
+      A recorded movie or image-sequence preview of a scene. openPypeline stores playblasts in the selected item folder and opens them in a configured review player or the operating system's default player.
 
    Project Manifest
-      The file that stores project configuration in an openPypeline project and defines the project’s directory topology, naming tokens, and other production settings. The manifest is stored in the ``.openpypeline`` folder at the project root. ``.openpypeline/project.json`` is the main manifest file, and ``.openpypeline/project.local.json`` is an optional local override.
+      The configuration file for an openPypeline project. It defines the project’s folder structure, naming tokens, and other production settings. The main manifest is ``.openpypeline/project.json`` at the project root; ``.openpypeline/project.local.json`` is an optional local override.
 
    Project registry
-      The local ``openpypeline_projects.json`` file containing the list of projects registered with openPypeline Studio. Its location is configured during Maya setup.
+      The local ``openpypeline_projects.json`` file that lists projects registered with openPypeline Studio. Its location is configured during Maya setup.
 
    Review Player
-      A configured external application used to open playblasts. OpenPypeline supports Open RV and Autodesk RV, or falls back to the operating system's default media player.
+      An external application configured to open playblasts. OpenPypeline supports Open RV and Autodesk RV, or uses the operating system's default media player.
 
    Sequence
-      A logical grouping of shots, such as ``sq01``.
+      A series of connected shots, sometimes also known as a scene.
 
    Shot
-      A unit within a sequence where assets are animated, lit, or rendered.
+      A continuous series of frames without interruption. Usually this is a single file placed in a sequence (scene) where assets are animated, lit, or rendered. This can also be identified by its framing and size, such as wide, medium, or close-up shot, or by the camera angle, such as low or high, as well as movement, such as a pan, tilt, or dolly.
 
-   WIP (Work in Progress)
-      The working scene file artists iterate on daily. WIP files are versioned; an approved WIP can be published as a Master.
+   WIP
+       Work in Progress (WIP) is a project file artists update during production. WIP files are versioned, and an approved WIP can be published as a :term:`Master`.
 
    Advisory file-use notice
-      A warning that a scene appears to be in use or has changed on disk. It is not a distributed lock, so teams still need to coordinate edits and verify synchronization.
+      A warning that a scene appears to be in use or has changed on disk. It is not a distributed lock, so artists still need to coordinate edits and check synchronization.

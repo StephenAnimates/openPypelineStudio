@@ -45,8 +45,8 @@ Supported (Production Reference)
 In Development (Partial Adapters)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **:doc:`houdini`:** Core file handling operations (opening, saving, WIP increments, merging scenes, clearing, unsaved changes tracking) are implemented. The dockable Houdini Python Panel UI and native HDA management are currently in active development.
-* **:doc:`nuke`:** Core script operations (opening, saving, WIP increments, node pasting, clearing, unsaved changes tracking) are implemented. Dockable panel integration, LiveGroup referencing, and Write node token resolution are in development.
+* **:doc:`houdini`:** Core file handling operations (opening, saving, :term:`WIP` increments, merging scenes, clearing, unsaved changes tracking) are implemented. The dockable Houdini Python Panel UI and native HDA management are currently in active development.
+* **:doc:`nuke`:** Core script operations (opening, saving, :term:`WIP` increments, node pasting, clearing, unsaved changes tracking) are implemented. Dockable panel integration, LiveGroup referencing, and Write node token resolution are in development.
 
 Planned Priority Integrations (Roadmap Phase 4)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -60,7 +60,7 @@ Standalone & Headless Engine Use
 
 The openPypeline Studio engine (``OpsEngine``) and core domain logic can be imported and executed inside standard, headless Python 3.9+ environments (e.g., terminal scripts, automated CI/CD runners, and batch farm nodes). 
 
-In standalone mode, no DCC file handler is attached, but all file-neutral operations—such as querying project topologies, calculating WIP version increments, validating naming tokens, and inspecting advisory file locks—are fully functional. Scene operations that require host SDKs (such as evaluating references or executing scene saves) require a supported host runtime.
+In standalone mode, no DCC file handler is attached, but all file-neutral operations—such as querying project topologies, calculating :term:`WIP` version increments, validating naming tokens, and inspecting advisory file locks—are fully functional. Scene operations that require host SDKs (such as evaluating references or executing scene saves) require a supported host runtime.
 
 How Support Status Changes
 --------------------------

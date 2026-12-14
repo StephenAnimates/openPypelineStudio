@@ -10,7 +10,7 @@ Project direction and planned work are tracked in the `project roadmap <https://
 Current Scope
 -------------
 
-The current Maya integration includes project and asset/shot browsing, project directory and naming workflows, WIP and Master file concepts, notes, and application-aware scene operations. Not every feature or integration is complete; the presence of a software integration module does not necessarily mean it is already supported.
+The current Maya integration includes project and asset/shot browsing, project directory and naming workflows, :term:`WIP` and :term:`Master` file concepts, notes, and application-aware scene operations. Not every feature or integration is complete; the presence of a software integration module does not necessarily mean it is already supported.
 
 For a feature overview, see the `README <https://github.com/StephenAnimates/openPypelineStudio/blob/master/README.md#-features>`_.
 

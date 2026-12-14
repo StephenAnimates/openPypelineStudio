@@ -2,7 +2,7 @@ Authoring Host Integrations
 ===========================
 OpenPypeline Studio (OPS) uses a modular host-adapter architecture to connect creative digital content creation (DCC) software to its core pipeline workflows. 
 
-The core pipeline logic—such as asset naming tokens, 3-level hierarchy traversal (``ItemContext``), WIP version increments, Master publication, advisory heartbeat concurrency (``file_use.py``), and version control operations—is **100% host-agnostic** and resides entirely in ``openpypeline/core/``.
+The core pipeline logic—such as asset naming tokens, 3-level hierarchy traversal (``ItemContext``),  :term:`WIP`  version increments, :term:`Master` publication, advisory heartbeat concurrency (``file_use.py``), and version control operations—is **100% host-agnostic** and resides entirely in ``openpypeline/core/``.
 
 When adding or extending an integration for a new host application, **you do not need to modify any core files**. All host-specific behavior is encapsulated inside a self-contained package under ``openpypeline/app/<host>/``.
 

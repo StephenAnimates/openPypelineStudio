@@ -69,7 +69,7 @@ Layer Responsibilities
 1. **Presentation Layer:** Implemented in PySide6/Qt. It presents pipeline :term:`Assets <Asset>` and shot hierarchies to the artist. Controllers react to user gestures, collect context, and delegate operations to ``core/ops_actions.py``.
 2. **Host Integration & Adapter Layer:** Houses code that directly invokes a specific DCC's SDK (such as ``maya.cmds``, ``hou``, or ``nuke``). It implements scene loading, saving, referencing, and plugin verification.
 3. **Engine & Dispatcher Layer:** The ``OpsEngine`` acts as a dynamic bridge. It inspects the Python runtime, identifies the host environment, and loads the corresponding adapter module without hardcoding host imports into the core.
-4. **Core Domain & Actions Layer:** Pure, reusable pipeline logic. It manages item naming rules, directory resolution, WIP version increments, master publish promotions, advisory concurrency tracking, and VCS operations.
+4. **Core Domain & Actions Layer:** Pure, reusable pipeline logic. It manages item naming rules, directory resolution, :term:`WIP` version increments, master publish promotions, advisory concurrency tracking, and VCS operations.
 5. **Persistence & Storage Layer:** Governs how project configurations, user options, advisory lock heartbeats, and production scenes are organized and isolated on the filesystem.
 
 The Core Data Model
@@ -237,7 +237,7 @@ When an artist clicks **Save WIP** in the Maya interface:
 Workflow 2: Publishing a Production Master
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-When a department lead or artist promotes an approved WIP to a production Master:
+When a department lead or artist promotes an approved :term:`WIP` to a production :term:`Master`:
 
 .. code-block:: text
 
@@ -261,7 +261,7 @@ When a department lead or artist promotes an approved WIP to a production Master
         +---> core/version/Version.py: vcs.commit_file(master_path, message)
               (If Subversion or Perforce is enabled, submits file to the repository)
 
-Notice that downstream department scenes (such as Rigging or Surfacing) reference the static Master filename (``hero_model.ma``). Publishing updates the master in place without breaking referencing links in downstream scenes. See :doc:`production_workflows/index` for comprehensive production rules.
+Notice that downstream department scenes (such as Rigging or Surfacing) reference the static :term:`Master` filename (``hero_model.ma``). Publishing updates the master in place without breaking referencing links in downstream scenes. See :doc:`production_workflows/index` for comprehensive production rules.
 
 Concurrency & Version Control Subsystems
 ----------------------------------------

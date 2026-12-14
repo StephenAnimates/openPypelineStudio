@@ -2,7 +2,7 @@ Autodesk Maya Integration
 =========================
 Autodesk Maya is openPypeline Studio's reference host integration, featuring 100% full pipeline and user-interface capabilities. 
 
-All core pipeline operations—including project management, asset and shot hierarchy browsing, WIP increments, Master publishing, scene referencing, and advisory concurrency warnings—are natively integrated into Maya's Python runtime.
+All core pipeline operations—including project management, asset and shot hierarchy browsing, :term:`WIP` increments, :term:`Master` publishing, scene referencing, and advisory concurrency warnings—are natively integrated into Maya's Python runtime.
 
 Support Status & Requirements
 -----------------------------
@@ -54,8 +54,12 @@ Key Maya Features
 The Asset and Shot browsers organize work into three levels. Select an entry at
 each level to identify the item or task you want to open:
 
-* **Assets Tab:** :term:`Asset Type` groups similar assets (for example, ``characters`` or ``props``); an **Asset** is one production entity (for example, ``hero``); and a **Component** is a department's work area for that asset (for example, ``model``, ``rig``, or ``surface``). For example, ``characters > hero > rig`` is the rigging work area for the hero character.
-* **Shots Tab:** A **Sequence** groups related :term:`shots <Shot>` (for example, ``sq01``); a **Shot** is one production unit within it (for example, ``sh010``); and a **Process** identifies the department or stage working on that shot (for example, ``layout``, ``anim``, ``light``, or ``fx``). For example, ``sq01 > sh010 > anim`` is the animation work area for shot 010.
+* **Assets Tab:** :term:`Asset Type` groups similar assets such as ``characters`` or ``props``; an :term:`Asset` is one entity (for example, ``hero``); and a **Component** is a department's work area for that asset (for example, ``model``, ``rig``, or ``surface``). For example, ``characters > hero > rig`` is the rigging work area for the hero character.
+* **Shots Tab:** A :term:`Sequence` (for example, ``sq01``) is a grouping of :term:`shots <Shot>`, which are usually a single scene containing a continuous animation (for example, ``sh010``); and a **Process** identifies the department or stage working on that shot (for example, ``layout``, ``anim``, ``light``, or ``fx``). For example, ``sq01 > sh010 > anim`` is the animation work area for shot 010.
+
+:note::
+
+   The selected hierarchy supplies the context for actions such as opening a scene, saving a WIP, and publishing a Master. The third level is a work area, not another asset or shot; it can be left unselected when working at the parent level.
 
 The selected hierarchy supplies the context for actions such as opening a scene, saving a WIP, and publishing a Master. The third level is a work area, not another asset or shot; it can be left unselected when working at the parent level.
 
@@ -66,9 +70,9 @@ Clicking **Save WIP** creates an incremented version file (e.g., ``hero_wip_v000
 Master Publishing & Referencing
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 When an asset or shot milestone is approved:
-1. Promoting a WIP to Master creates or overwrites the clean static Master file (e.g., ``hero_model.ma``).
-2. Any previously existing Master is safely moved to an archive directory with a timestamp.
-3. Downstream artists (e.g., Riggers or Animators) reference the static Master file using Maya's native file referencing (:menuselection:`File` > :menuselection:`Create Reference`). When a new Master is published, downstream scenes automatically reflect the update upon opening.
+1. Promoting a :term:`WIP` to :term:`Master` creates or overwrites the clean static Master file (e.g., ``hero_model.ma``).
+2. Any previously existing :term:`Master` is safely moved to an archive directory with a timestamp.
+3. Downstream artists (e.g., Riggers or Animators) reference the static Master file using Maya's native file referencing (:menuselection:`File` > :menuselection:`Create Reference`). When a new :term:`Master` is published, downstream scenes automatically reflect the update upon opening.
 
 Advisory File Locks
 ~~~~~~~~~~~~~~~~~~~

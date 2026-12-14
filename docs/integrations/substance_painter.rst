@@ -17,7 +17,7 @@ Role in the Production Pipeline
 
 In a typical openPypeline production pipeline, Substance 3D Painter occupies the texturing and surface look development phase:
 
-1. **Upstream Ingestion:** Substance Painter ingests clean geometry (OBJ, FBX, USD, or Alembic) published as a Master from the modeling/sculpting department (e.g., Maya or ZBrush).
+1. **Upstream Ingestion:** Substance Painter ingests clean geometry (OBJ, FBX, USD, or Alembic) published as a :term:`Master` from the modeling/sculpting department (e.g., Maya or ZBrush).
 2. **Texturing & Iteration:** Texture artists paint materials, bake mesh maps, and save incremented project files (``.spp``) directly within the asset's component folder.
 3. **Downstream Publishing:** Approved textures are exported directly to the project's configured ``sourceimages/`` or textures directory, ready for automatic pickup by Maya Arnold shaders, Houdini Karma materials, or Unity shaders.
 

@@ -70,6 +70,6 @@ Troubleshooting Common Launch Issues
 
 Now that your project environment is running, you can begin production work. See the following guides for more information:
 
-* **Learn Production Workflows:** Explore :doc:`/production_workflows/index` for a complete walkthrough of daily WIP iteration, non-destructive Master publishing, and parallel component workflows.
+* **Learn Production Workflows:** Explore :doc:`/production_workflows/index` for a complete walkthrough of daily :term:`WIP` iteration, non-destructive :term:`Master` publishing, and parallel component workflows.
 * **Explore Host Integrations:** See :doc:`/integrations/index` for application-specific guides covering Maya, Houdini, Nuke, Adobe Substance 3D Painter, Maxon ZBrush, and Unity.
 * **Pipeline Administration:** If you are a technical director or project lead, see :doc:`/configuration` and :doc:`/customization` to tailor naming tokens, directory structures, and user rosters.
